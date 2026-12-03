@@ -2,6 +2,7 @@ import HeroSection from "@/app/components/HeroSection";
 import Image from "next/image";
 import Link from "next/link";
 import { createServerClient } from "@/lib/supabase";
+import TrackedApplyLink from "@/app/components/TrackedApplyLink";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const dynamic = "force-dynamic";
@@ -334,12 +335,13 @@ export default async function CareersPage() {
             the impact you are after. We review every note and reply quickly.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
+            <TrackedApplyLink
               href="mailto:careers@codetokloud.com"
+              method="careers_email"
               className="rounded-full px-8 py-3 border border-gray-300 text-[#0d1526] font-semibold hover:border-[#101d2e] transition-colors"
             >
-              Email hr@codetokloud.com
-            </a>
+              Email careers@codetokloud.com
+            </TrackedApplyLink>
           </div>
         </div>
       </section>

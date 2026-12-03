@@ -26,12 +26,18 @@ const CSS = `
 }
 .ctk-hd *{box-sizing:border-box;}
 .ctk-hd a{text-decoration:none;color:inherit;}
-.ctk-hd .in{max-width:1240px;margin-inline:auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;}
+.ctk-hd .in{position:relative;max-width:1240px;margin-inline:auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;}
 .ctk-hd .brand{display:flex;align-items:center;gap:11px;flex:none;}
 .ctk-hd .brand .wm{font-family:var(--fd);font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);}
 .ctk-hd .brand .wm b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;}
-.ctk-hd .nav{display:flex;align-items:center;gap:4px;}
-.ctk-hd .navitem{position:relative;}
+.ctk-hd .nav{display:flex;align-items:stretch;align-self:stretch;gap:4px;}
+.ctk-hd .navitem{position:relative;display:flex;align-items:center;}
+/* Mega menus anchor to the header container and center under it, so wide
+   multi-column panels never run past the viewport edge. */
+.ctk-hd .navitem.mega{position:static;}
+.ctk-hd .navitem.mega .panel{left:50%;transform:translate(-50%,6px);}
+.ctk-hd .navitem.mega:hover .panel,.ctk-hd .navitem.mega:focus-within .panel{transform:translate(-50%,0);}
+.ctk-hd .navitem.mega .card{max-width:calc(100vw - 48px);}
 .ctk-hd .trig{font-family:var(--fb);font-size:15px;font-weight:500;color:var(--ink);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:9px 13px;border-radius:10px;transition:color .2s,background .2s;white-space:nowrap;}
 .ctk-hd a.trig{color:var(--ink);}
 .ctk-hd .navitem:hover .trig,.ctk-hd .navitem:focus-within .trig{color:var(--blue);background:rgba(9,114,211,.06);}
@@ -49,11 +55,9 @@ const CSS = `
 .ctk-hd .cta:hover{transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(255,153,0,.8);}
 .ctk-hd .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--ink);}
 .ctk-hd .burger svg{width:26px;height:26px;}
-.ctk-hd .callbtn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;color:var(--blue2);border:1px solid var(--line2);flex:none;}
-.ctk-hd .callbtn svg{width:19px;height:19px;}
 @media(max-width:1280px){
   .ctk-hd .nav{display:none;}
-  .ctk-hd .burger,.ctk-hd .callbtn{display:inline-flex;}
+  .ctk-hd .burger{display:inline-flex;}
   /* Keep the primary CTA visible at tablet widths in a compact form. */
   .ctk-hd .in>.cta{padding:9px 15px;font-size:13.5px;}
 }
@@ -62,7 +66,6 @@ const CSS = `
 }
 @media(max-width:430px){
   .ctk-hd .in{padding-inline:16px;gap:10px;}
-  .ctk-hd .callbtn{width:38px;height:38px;}
 }
 /* mobile drawer */
 .ctk-hd .scrim{position:fixed;inset:0;background:rgba(10,18,32,.5);opacity:0;visibility:hidden;transition:.28s;z-index:90;}
@@ -129,7 +132,7 @@ export default function SiteHeader() {
             // Grouped mega-menu (Case Studies)
             if ("groups" in item) {
               return (
-                <div className="navitem" key={i}>
+                <div className="navitem mega" key={i}>
                   <button
                     className="trig"
                     aria-haspopup="true"
@@ -137,7 +140,7 @@ export default function SiteHeader() {
                   >
                     {item.name} <Chevron />
                   </button>
-                  <div className={`panel ${i > items.length - 3 ? "right" : ""}`}>
+                  <div className="panel">
                     <div className="card">
                       {item.groups.map((g, gi) => (
                         <div className="col" key={gi}>
@@ -193,14 +196,8 @@ export default function SiteHeader() {
           })}
         </nav>
 
-        <a className="callbtn" href="tel:+13095903617" aria-label="Call CodetoKloud">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.58 3.6a1 1 0 0 1-.24 1z" fill="currentColor" />
-          </svg>
-        </a>
-
         <Link href="/contact" className="cta">
-          Book an AWS review
+          Book a strategy call
         </Link>
 
         <button className="burger" aria-label="Open menu" onClick={() => setOpen(true)}>
@@ -281,7 +278,7 @@ export default function SiteHeader() {
         })}
 
         <Link href="/contact" className="cta" onClick={close}>
-          Book an AWS review
+          Book a strategy call
         </Link>
       </div>
     </header>

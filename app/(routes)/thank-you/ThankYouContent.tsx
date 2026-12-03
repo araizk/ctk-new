@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import BookCall from "@/app/components/sections/BookCall";
 
+/**
+ * Confirmation page only. The conversion is deliberately NOT fired here.
+ *
+ * It fires in ContactUsSection the moment /api/lead confirms the submission,
+ * because only that response knows whether the enquiry was a genuine lead or a
+ * vendor pitch. Firing here as well would double-count, and would also count a
+ * refresh or a direct visit to this URL as a conversion.
+ */
 export default function ThankYouContent() {
-  // Fire the Google Ads conversion on this clean confirmation URL.
-  useEffect(() => {
-    const report = (
-      window as unknown as { gtag_report_conversion?: () => void }
-    ).gtag_report_conversion;
-    if (typeof report === "function") report();
-  }, []);
 
   return (
     <section className="min-h-[70vh] px-4 md:px-8 py-20 bg-gray-50">

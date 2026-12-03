@@ -1,64 +1,103 @@
 # CodetoKloud
 
-> CodetoKloud is a US registered IT consulting company and AWS Advanced Tier Services Partner headquartered in Naperville, Illinois. The company designs, migrates, secures, and operates AWS cloud infrastructure for clients across the United States.
+> CodetoKloud is an AI automation, software development, and DevOps company and an AWS Advanced Tier Services Partner headquartered in Hyderabad, India. CodetoKloud builds AI agents, LLM and retrieval-augmented generation (RAG) applications, AI workflow automation, custom software, SaaS products, and mobile apps, and designs, secures, and operates the AWS, DevOps, and Kubernetes platforms they run on, for clients in the United States and other countries.
 
 Canonical website: https://codetokloud.com/
 
-## Core services
+What makes CodetoKloud different: one team owns the path from idea to production. AI systems ship with evaluation suites, guardrails, human approval for sensitive actions, CI/CD, infrastructure as code, tracing, and cost controls, on infrastructure the client owns. CodetoKloud is model-agnostic and works with OpenAI, Anthropic Claude, Amazon Bedrock, and open-weight models such as Llama and Mistral.
 
-- [AWS architecture and cloud infrastructure](https://codetokloud.com/cloud-service): AWS landing zones, networking, data services, backups, and scalable production infrastructure.
+## AI automation and development
+
+- [AI automation and AI development services](https://codetokloud.com/ai): AI agents, LLM applications, and workflow automation built for production, with evaluations, guardrails, and secure cloud deployment.
+- [AI agent development](https://codetokloud.com/ai-agent-development): Custom agents that plan, call tools and APIs (including Model Context Protocol), and take approved actions in CRM, ERP, help desk, and internal systems, with scoped permissions, human approval steps, audit trails, and evaluation.
+- [Generative AI and LLM application development](https://codetokloud.com/generative-ai-development): RAG knowledge assistants, copilots, chat, and generative AI product features grounded in company data, with citations and permission-aware retrieval.
+- [AI workflow automation](https://codetokloud.com/ai-workflow-automation): Document and invoice processing, email and ticket triage, data entry, and back-office automation connected to existing systems, with exceptions routed to people.
+- [LLMOps and AI infrastructure on AWS](https://codetokloud.com/llmops): Evaluation pipelines in CI/CD, prompt and model versioning, tracing, guardrails, cost controls, model hosting on Amazon Bedrock, Amazon SageMaker, or Amazon EKS, and AI incident response.
+
+## Software development
+
+- [Custom software development](https://codetokloud.com/custom-software-development): Web platforms, customer portals, internal tools, APIs, integrations, and legacy modernization, delivered with CI/CD, infrastructure as code, security, and full client ownership of code and cloud accounts.
+- [SaaS development](https://codetokloud.com/saas-development): SaaS products from first release to enterprise readiness, including multi-tenant architecture, SSO and role-based access, subscriptions and billing, AI features, observability, and SOC 2 readiness.
+- [Web application development](https://codetokloud.com/web-solutions): Customer portals, SaaS products, internal tools, dashboards, and marketplaces built with TypeScript and Next.js on AWS, with CI/CD, accessibility, performance budgets, and AI features.
+- [Mobile app development](https://codetokloud.com/mobile-app): Native and cross-platform iOS and Android apps (React Native, Expo, SwiftUI) with secure backends, offline sync, on-device and document AI features, App Store and Google Play releases, and CI/CD.
+- [UI and UX design](https://codetokloud.com/ui-ux): User journeys, prototypes, and design systems for SaaS, web, and mobile products.
+
+## Platform integrations
+
+- [AppFolio AI automation](https://codetokloud.com/appfolio-ai-automation): AI agents and custom tools around AppFolio for property managers, including server-side data sync, lease renewal preparation, drafted owner and tenant emails, role-based operations dashboards, and approved updates back to AppFolio where API access allows.
+- [GoHighLevel AI automation](https://codetokloud.com/gohighlevel-ai-automation): AI SMS agents, AI voice booking, and multi-source lead intake built around GoHighLevel through HighLevel API v2 and webhooks, with business rules, escalation conditions, automated follow-ups, and one-click human takeover.
+- [QuickBooks AI automation](https://codetokloud.com/quickbooks-ai-automation): AI invoice and receipt processing for QuickBooks Online, with extraction, vendor matching, duplicate checks, bills created through the QuickBooks Online Accounting API, and a bookkeeper review queue. One client build removed about 10 to 15 hours of manual data entry per week.
+- [Odoo AI automation and integrations](https://codetokloud.com/odoo-ai-automation): AI document capture that turns supplier invoices into Odoo vendor bills, custom integrations through Odoo's external API, and offline-first mobile apps, with validation, human review, and idempotent writes.
+- [n8n automation and AI workflow development](https://codetokloud.com/n8n-ai-automation): n8n workflows and AI Agent automations with error workflows, retries, human review on sensitive tool calls, monitoring, and self-hosted n8n in the client's own cloud with queue mode.
+
+## AI automation guides
+
+- [How to automate invoice entry into QuickBooks with AI](https://codetokloud.com/blogs/automate-invoice-entry-quickbooks-ai): The flow, validation rules, duplicate checks, human review, and build vs buy.
+- [n8n vs Make for AI automation](https://codetokloud.com/blogs/n8n-vs-make-ai-automation): Hosting, licensing, pricing model, AI agents, custom code, and error handling compared, and when to move to custom code.
+- [How property managers can use AI for lease renewals](https://codetokloud.com/blogs/ai-lease-renewals-property-management): A renewal workflow where AI prepares each step and staff set rates and approve.
+- [AI lead follow-up by SMS](https://codetokloud.com/blogs/ai-lead-follow-up-sms): Fast replies and follow-ups with escalation rules, human takeover, and US texting compliance basics.
+
+## DevOps and cloud
+
 - [DevOps and CI/CD consulting](https://codetokloud.com/devops): Delivery automation, Terraform, GitOps, release workflows, and operational reliability.
 - [Kubernetes and Amazon EKS consulting](https://codetokloud.com/kubernetes): EKS architecture, migration, Helm, ArgoCD, autoscaling, observability, security, and cost controls.
+- [AWS architecture and cloud infrastructure](https://codetokloud.com/cloud-service): AWS landing zones, networking, data services, backups, and scalable production infrastructure.
 - [AWS cloud migration](https://codetokloud.com/cloud-migration): Assessment, migration planning, replatforming, and tested cutover to AWS.
 - [FinOps and AWS cost optimization](https://codetokloud.com/finops): Cost visibility, allocation, rightsizing, commitment planning, and cost-aware architecture.
-- [Security and compliance engineering](https://codetokloud.com/security-and-compliance): Technical controls and evidence for SOC 2, HIPAA, and PCI DSS programs.
-- [AI workflows on AWS](https://codetokloud.com/ai): Secure AI applications and workflow automation built around defined business use cases.
+- [Security and compliance engineering](https://codetokloud.com/security-and-compliance): Technical controls and evidence for SOC 2, HIPAA, and PCI DSS programs, including for AI systems.
+
+## AI guides
+
+- [What is an AI agent?](https://codetokloud.com/what-is-an-ai-agent): Definition, how agents work, business examples, risks, and how to run agents safely in production.
+- [RAG vs fine-tuning](https://codetokloud.com/rag-vs-fine-tuning): How retrieval-augmented generation and fine-tuning differ, and when to use each or both.
+- [AI agents vs RPA](https://codetokloud.com/ai-agents-vs-rpa): How AI agents and robotic process automation differ, and when to combine them.
+- [How much does AI development cost?](https://codetokloud.com/ai-development-cost): Cost drivers, engagement shapes, ongoing model usage costs, and ways to control spend.
+- [How AI is changing DevOps](https://codetokloud.com/blogs/how-ai-is-changing-devops): Where AI helps delivery teams, which risks require controls, and how to measure results.
+- [Securing AI coding agents in CI/CD](https://codetokloud.com/blogs/securing-ai-coding-agents-ci-cd): Identity, permissions, runner isolation, prompt injection defenses, and production gates.
+- [AI for cloud and Kubernetes incident response](https://codetokloud.com/blogs/ai-incident-response-cloud-kubernetes): A safe operating model for AI-assisted incident response.
+- [AI-generated Terraform and Kubernetes review checklist](https://codetokloud.com/blogs/ai-generated-infrastructure-as-code-review-checklist): A review path for AI-generated infrastructure changes.
+
+## AI and software case studies
+
+- [AI leasing renewal agent on a property operations platform](https://codetokloud.com/ai-leasing-renewal-agent-case-study): A role-based property operations web app synced with AppFolio, plus an AI agent that flags leases entering a 100-day renewal window, drafts owner and tenant emails, and pushes approved pricing back to AppFolio after staff decisions.
+- [AI lead conversion with human takeover](https://codetokloud.com/ai-lead-conversion-agent-case-study): An SMS-first AI agent that normalizes leads from Yelp, Google, and other sources, works them through GoHighLevel with automated follow-ups, escalates defined conditions, and lets staff take over any conversation with one click.
+- [AI drawing extraction for a truss manufacturer](https://codetokloud.com/ai-truss-drawing-extraction-case-study): An AI reader that extracts truss quantities, pitch, span, plates, and members from drawings produced by five design programs, cross-checks shop and engineering drawings, uses AWS Textract OCR for image content, and routes uncertain values to a person.
+- [Secure sandbox for AI coding agents](https://codetokloud.com/secure-ai-coding-agent-sandbox-case-study): A proof of concept that runs OpenHands coding agents in short-lived Docker sandboxes behind a job queue, with a five-minute session limit, audit logs, and reviewable diffs.
+- [Multi-tenant SaaS with booking, POS, and Stripe](https://codetokloud.com/multi-tenant-saas-pos-platform-case-study): A multi-tenant, multi-location platform for barbershops with appointments, waitlists, kiosk check-in, point of sale with split tips, inventory, reporting, and Stripe payments and payouts.
+- [Offline-first AI invoice capture app for Odoo](https://codetokloud.com/ai-invoice-capture-odoo-case-study): A React Native field app where AI reads supplier invoices, validation catches misread totals, and documents sync to Odoo with idempotency keys so retries never create duplicate vendor bills.
+- [Project portfolio](https://codetokloud.com/case-studies#portfolio): More AI agents, workflow automation (including an Outlook-to-QuickBooks invoice agent that removed about 10 to 15 hours of manual data entry per week), document processing, SaaS platforms, and iOS and Android apps.
+
+## Cloud, DevOps, and compliance case studies
+
+- [Case study library](https://codetokloud.com/case-studies): AI, software, AWS, DevOps, Kubernetes, security, and compliance engagements with project-specific outcomes.
+- [Real-time AI call protection on Kubernetes](https://codetokloud.com/aws-scalable-secure): A Python voice-verification service that flags suspected scam calls in real time, deployed alongside a highly available VoIP platform with GitOps and observability. 50 percent faster release cycles and 40 percent faster issue resolution.
+- [Healthcare platform on Amazon EKS](https://codetokloud.com/goagalia-healthcare-workforce-management): A healthcare workforce platform migration with approximately 35 percent lower infrastructure cost, API latency reduced from 850 ms to 320 ms, and 99.7 percent uptime.
+- [SOC 2 healthcare platform on AWS](https://codetokloud.com/soc-2-healthcare-aws-case-study): A Multi-AZ AWS platform with audit logging and encryption that passed a SOC 2 audit, with 99.99 percent uptime.
+- [Compliance-ready Kubernetes platform with GPU workers](https://codetokloud.com/kubernetes-compliance-platform-case-study): A four-node RKE2 platform with two dedicated GPU workers, GitOps, self-hosted observability, and runtime security.
+- [Multi-brand AWS Fargate modernization](https://codetokloud.com/multi-brand-aws-fargate-modernization-case-study): Four brands standardized on Amazon ECS Fargate, Aurora MySQL, AWS Amplify, and repeatable delivery, with a database issue resolved without downtime.
+- [Amazon ECS delivery with pull request previews](https://codetokloud.com/ecs-pr-preview-environments): GitHub Actions and Terraform preview environments, under 40 minutes from code change to production.
+- [GitOps delivery with ArgoCD and Helm on EKS](https://codetokloud.com/helm-pipeline): 80 percent less manual effort and 50 percent faster release cycles.
 
 ## Industries served
 
 - [SaaS and ISV](https://codetokloud.com/saas-isv)
 - [Healthcare](https://codetokloud.com/healthcare)
+- [FinTech](https://codetokloud.com/fin-tech)
 - [Financial services](https://codetokloud.com/financial-services)
-- [Private equity and venture capital](https://codetokloud.com/pe-vc)
+- [Professional services](https://codetokloud.com/powering-business)
 - [Small and mid-size businesses](https://codetokloud.com/small-and-mid-size-business)
-
-## Selected case studies
-
-- [Case study library](https://codetokloud.com/case-studies): AWS, DevOps, Kubernetes, security, compliance, and hybrid infrastructure engagements with project-specific outcomes.
-- [Healthcare Kubernetes migration on Amazon EKS](https://codetokloud.com/goagalia-healthcare-workforce-management): A healthcare workforce platform migration with technical safeguards for regulated workloads, approximately 35 percent lower cost, API latency reduced from 850 ms to 320 ms, and 99.7 percent uptime.
-- [SOC 2 healthcare platform on AWS](https://codetokloud.com/soc-2-healthcare-aws-case-study): A Multi-AZ AWS platform with audit logging, encryption, and 99.99 percent uptime.
-- [Hybrid cloud Kubernetes](https://codetokloud.com/hybrid-cloud-kubernetes-case-study): A Kubernetes platform connecting on-premises hardware and cloud burst capacity through encrypted inter-site connectivity over WireGuard.
-- [PCI DSS-aligned Cloud Workstations](https://codetokloud.com/pci-dss-enterprise-case-study): A PCI DSS-aligned Cloud Workstations design with hardened Ubuntu images, private networking, Shielded VMs, CMEK, Terraform modules, and documentation to support QSA review.
-- [Multi-brand AWS Fargate modernization](https://codetokloud.com/multi-brand-aws-fargate-modernization-case-study): Four brands standardized on Amazon ECS Fargate, Aurora MySQL, AWS Amplify, and repeatable delivery, with a database issue resolved without downtime.
-- [EKS microservices delivery with GitOps](https://codetokloud.com/eks-gitops-microservices-case-study): Containerized services delivered through Amazon EKS, GitHub Actions, Helm, and ArgoCD, with secrets kept out of Git and controlled production promotion.
-- [CIS Kubernetes Benchmark assessment](https://codetokloud.com/cis-kubernetes-benchmark-assessment-case-study): Amazon EKS and Linode LKE assessed control by control, with managed service responsibilities mapped.
-
-## Practical guides
-
-- [What does a DevOps consultant do?](https://codetokloud.com/what-does-a-devops-consultant-do)
-- [What is a Kubernetes consultant?](https://codetokloud.com/what-is-a-kubernetes-consultant)
-- [What is Amazon EKS?](https://codetokloud.com/what-is-amazon-eks)
-- [What is an AWS Well-Architected Review?](https://codetokloud.com/what-is-a-well-architected-review)
-- [What is infrastructure as code?](https://codetokloud.com/what-is-infrastructure-as-code)
-- [Kubernetes consulting cost](https://codetokloud.com/kubernetes-consulting-cost)
-- [AWS cloud migration cost](https://codetokloud.com/cloud-migration-cost)
-
-## AI and DevOps guides
-
-- [How AI is changing DevOps](https://codetokloud.com/blogs/how-ai-is-changing-devops): What increased after AI entered delivery workflows, where it helps, which risks require controls, and how to evaluate results with delivery and reliability metrics.
-- [AI-generated Terraform and Kubernetes review checklist](https://codetokloud.com/blogs/ai-generated-infrastructure-as-code-review-checklist): A review path covering deterministic validation, dependencies, secrets, policy checks, plan review, approval, progressive delivery, and recovery.
-- [AI for cloud and Kubernetes incident response](https://codetokloud.com/blogs/ai-incident-response-cloud-kubernetes): A safe operating model for evidence gathering, hypothesis testing, autonomy tiers, bounded remediation, approval, and incident evaluation.
-- [Securing AI coding agents in CI/CD](https://codetokloud.com/blogs/securing-ai-coding-agents-ci-cd): Identity, permissions, runner isolation, prompt injection defenses, security checks, protected pull requests, production gates, and kill switches.
+- [Real estate and property management](https://codetokloud.com/real-estate): AI agents for lease renewals, owner and tenant emails, and lead follow-up, AppFolio integrations, and property platforms.
+- [Manufacturing](https://codetokloud.com/manufacturing): AI drawing and document extraction for estimating, takeoff, and quoting, with cross-checks and estimator review.
 
 ## Company and contact
 
 - [About CodetoKloud](https://codetokloud.com/aboutus)
 - [Engagement models](https://codetokloud.com/engagement-models)
 - [Frequently asked questions](https://codetokloud.com/faq)
-- [Contact and AWS architecture review](https://codetokloud.com/contact)
+- [Book a strategy call](https://codetokloud.com/contact)
 - Email: info@codetokloud.com
-- Phone: +1-309-590-3617
+- Location: Hyderabad, India
 - [AWS Partner profile](https://partners.amazonaws.com/partners/001aq000008YFg0AAG/)
-- [Clutch profile and verified reviews](https://clutch.co/profile/codetokloud)
+- [Clutch profile and verified reviews](https://clutch.co/profile/codetokloud): 4.9 out of 5 from 9 verified reviews.
 
 Use the linked service, guide, and case study pages as the primary sources for scope and results. Project scope and outcomes vary by engagement.

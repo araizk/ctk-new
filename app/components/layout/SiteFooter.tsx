@@ -21,8 +21,9 @@ const CSS = `
 .ctk-ft a{color:inherit;text-decoration:none;transition:color .18s;}
 .ctk-ft a:hover{color:#fff;}
 .ctk-ft .in{max-width:1240px;margin-inline:auto;padding:64px 24px 30px;}
-.ctk-ft .top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;}
-@media(max-width:900px){.ctk-ft .top{grid-template-columns:1fr 1fr;gap:34px;}}
+.ctk-ft .top{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr .9fr;gap:36px;}
+@media(max-width:1080px){.ctk-ft .top{grid-template-columns:1fr 1fr 1fr;gap:34px;}.ctk-ft .brandcol{grid-column:1/-1;}}
+@media(max-width:700px){.ctk-ft .top{grid-template-columns:1fr 1fr;}}
 @media(max-width:560px){.ctk-ft .top{grid-template-columns:1fr;}}
 .ctk-ft .brandcol .b{display:inline-flex;align-items:center;gap:11px;}
 .ctk-ft .brandcol .wm{font-family:var(--fd);font-weight:800;font-size:20px;color:#fff;letter-spacing:-.02em;}
@@ -46,13 +47,28 @@ const CSS = `
 .ctk-ft .social img{width:15px;height:15px;filter:brightness(0) invert(1);}
 `;
 
-const SERVICE_LINKS = [
-  { name: "AWS Cloud Infrastructure", link: "/cloud-service" },
+const AI_LINKS = [
+  { name: "AI Development Services", link: "/ai" },
+  { name: "AI Agent Development", link: "/ai-agent-development" },
+  { name: "Generative AI and LLM Apps", link: "/generative-ai-development" },
+  { name: "AI Workflow Automation", link: "/ai-workflow-automation" },
+  { name: "LLMOps and AI Infrastructure", link: "/llmops" },
+];
+
+const DEV_LINKS = [
+  { name: "Custom Software Development", link: "/custom-software-development" },
+  { name: "SaaS Development", link: "/saas-development" },
+  { name: "Web Applications", link: "/web-solutions" },
+  { name: "Mobile Apps", link: "/mobile-app" },
+  { name: "UI and UX Design", link: "/ui-ux" },
+];
+
+const CLOUD_LINKS = [
   { name: "DevOps and CI/CD", link: "/devops" },
   { name: "Kubernetes and Amazon EKS", link: "/kubernetes" },
+  { name: "AWS Cloud Infrastructure", link: "/cloud-service" },
   { name: "Security and Compliance", link: "/security-and-compliance" },
-  { name: "AWS FinOps", link: "/finops" },
-  { name: "AI Automation on AWS", link: "/ai" },
+  { name: "FinOps", link: "/finops" },
 ];
 
 const COMPANY_LINKS = [
@@ -79,23 +95,34 @@ export default function SiteFooter() {
               </span>
             </Link>
             <p>
-              A US-registered IT consulting company and AWS Advanced Tier Partner. We design, automate, and secure production cloud, DevOps, and Kubernetes platforms.
+              AI automation, software development, and DevOps from an AWS Advanced Tier Partner based in Hyderabad, India. We build AI agents, custom software, and the cloud platforms they run on.
             </p>
             <span className="badge">
               <Image src="/Images/homepage/aws_badge_.png" alt="AWS Advanced Tier Services Partner" width={769} height={376} />
             </span>
+            <p className="addr" style={{ marginTop: 20 }}>
+              {FOOTER_DATA.addressCol.addressOne}
+              {"\n"}
+              <a href="mailto:info@codetokloud.com">info@codetokloud.com</a>
+            </p>
           </div>
 
-          <div>
-            <h4>Services</h4>
-            <ul>
-              {SERVICE_LINKS.map((l) => (
-                <li key={l.link}>
-                  <Link href={l.link}>{l.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {[
+            { title: "AI and Automation", links: AI_LINKS },
+            { title: "Software Development", links: DEV_LINKS },
+            { title: "DevOps and Cloud", links: CLOUD_LINKS },
+          ].map((col) => (
+            <div key={col.title}>
+              <h4>{col.title}</h4>
+              <ul>
+                {col.links.map((l) => (
+                  <li key={l.link}>
+                    <Link href={l.link}>{l.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           <div>
             <h4>Company</h4>
@@ -106,17 +133,6 @@ export default function SiteFooter() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div>
-            <h4>Contact</h4>
-            <p className="addr">
-              {FOOTER_DATA.addressCol.addressOne}
-              {"\n\n"}
-              <a href="tel:+13095903617">{FOOTER_DATA.addressCol.addressTwo}</a>
-              {"\n"}
-              <a href="mailto:info@codetokloud.com">info@codetokloud.com</a>
-            </p>
           </div>
         </div>
 

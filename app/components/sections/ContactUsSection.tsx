@@ -1,17 +1,25 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { CONTACT_SECTION_DATA } from "@/utils/data/contactSection";
 import BookCall from "@/app/components/sections/BookCall";
 import TrustBadge from "@/app/components/sections/TrustBadge";
+import Turnstile, { isTurnstileConfigured } from "@/app/components/Turnstile";
+import {
+  trackQualifiedLead,
+  trackUnqualifiedSubmission,
+} from "@/lib/analytics";
 
 const TOPICS = [
-  "Kubernetes / EKS",
+  "AI agents & automation",
+  "Generative AI / LLM app",
+  "Custom software or SaaS",
+  "Web or mobile app",
   "DevOps & CI/CD",
-  "Cloud cost (FinOps)",
-  "Cloud migration",
+  "Kubernetes / EKS",
+  "Cloud migration or cost (FinOps)",
   "Security & compliance",
   "Other",
 ];
@@ -85,17 +93,46 @@ export default function ContactUsSection() {
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">(
     "idle"
   );
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  // Null until we know. False means Cloudflare's script never loaded.
+  const [turnstileAvailable, setTurnstileAvailable] = useState<boolean | null>(null);
+
+  // Honeypot. Hidden from humans, so anything here means an automated fill.
+  const [honeypot, setHoneypot] = useState("");
+
+  // When the form became fillable, so the server can reject submissions that
+  // arrive faster than a person could physically type them.
+  const formLoadedAt = useRef(0);
+  useEffect(() => {
+    formLoadedAt.current = Date.now();
+  }, []);
 
   const handleInputChange = (id: string, value: string) => {
     setFormData((prev) => ({ ...prev, [id]: value }));
+    if (errorMessage) setErrorMessage(null);
   };
 
   // Submit the lead to the secure server-side endpoint (HubSpot + backup),
   // then send the visitor to the /thank-you confirmation page.
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+
+    // Only hold the visitor back if the challenge is actually on screen. If the
+    // widget was blocked or never loaded, let the submission through: the
+    // server keeps it, forwards it, and simply does not count it as a lead.
+    if (isTurnstileConfigured() && turnstileAvailable !== false && !turnstileToken) {
+      setErrorMessage("Please complete the verification check above.");
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus("idle");
+    setErrorMessage(null);
+
+    const pageUri =
+      typeof window !== "undefined" ? window.location.href : undefined;
 
     try {
       const res = await fetch("/api/lead", {
@@ -107,14 +144,39 @@ export default function ContactUsSection() {
           company: formData.company || "",
           topic: formData.topic || "",
           message: formData.message || "",
-          pageUri:
-            typeof window !== "undefined" ? window.location.href : undefined,
+          pageUri,
+          website: honeypot,
+          formLoadedAt: formLoadedAt.current,
+          turnstileToken,
         }),
       });
 
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        qualified?: boolean;
+        classification?: string;
+        error?: string;
+      };
+
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Submission failed");
+      }
+
+      // Only a genuine buying enquiry counts as a conversion. Vendor pitches
+      // and job applications are tracked separately so they can never inflate
+      // the lead numbers in GA4 or Google Ads. The server decides which it is.
+      if (data.qualified) {
+        trackQualifiedLead({
+          topic: formData.topic || undefined,
+          pagePath:
+            typeof window !== "undefined" ? window.location.pathname : undefined,
+        });
+      } else {
+        trackUnqualifiedSubmission({
+          classification: data.classification || "unknown",
+          pagePath:
+            typeof window !== "undefined" ? window.location.pathname : undefined,
+        });
       }
 
       setSubmitStatus("success");
@@ -123,8 +185,11 @@ export default function ContactUsSection() {
     } catch (error) {
       console.error("Lead submission error:", error);
       setSubmitStatus("error");
-      alert(
-        "❌ Something went wrong sending your message. Please try again or email info@codetokloud.com."
+      setTurnstileReset((n) => n + 1);
+      setErrorMessage(
+        error instanceof Error && error.message
+          ? error.message
+          : "Something went wrong sending your message. Please try again or email info@codetokloud.com."
       );
     } finally {
       setIsSubmitting(false);
@@ -159,7 +224,7 @@ export default function ContactUsSection() {
           <motion.div variants={formFieldVariants} className="mb-8">
             <TrustBadge align="start" />
           </motion.div>
-          <form className="space-y-6" onSubmit={handleSubmit}>
+          <form className="space-y-6 relative" onSubmit={handleSubmit}>
             {formFields.map((field, index) => (
               <motion.div
                 key={field.id}
@@ -225,6 +290,45 @@ export default function ContactUsSection() {
                 ))}
               </select>
             </motion.div>
+
+            {/*
+              Honeypot. Positioned off-screen rather than display:none, because
+              many bots skip hidden inputs but still fill positioned ones.
+              Never focusable, never announced to screen readers.
+            */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+            >
+              <label htmlFor="website">Website (leave this field empty)</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
+            {/* Renders only once NEXT_PUBLIC_TURNSTILE_SITE_KEY is configured. */}
+            <motion.div variants={formFieldVariants}>
+              <Turnstile
+                onToken={setTurnstileToken}
+                onAvailable={setTurnstileAvailable}
+                resetSignal={turnstileReset}
+              />
+            </motion.div>
+
+            {errorMessage && (
+              <p
+                role="alert"
+                className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3"
+              >
+                {errorMessage}
+              </p>
+            )}
 
             <motion.div
               className="flex justify-end mt-4"

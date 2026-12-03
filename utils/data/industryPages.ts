@@ -230,6 +230,13 @@ export const industryPages: Record<string, IndustryPageContent> = {
     ],
     related: [
       {
+        title: "AI Lead Conversion with Human Takeover",
+        description:
+          "See an SMS agent that works new leads from Yelp and Google through GoHighLevel, follows up on its own, and hands off to staff with one click.",
+        href: "/ai-lead-conversion-agent-case-study",
+        label: "Case study",
+      },
+      {
         title: "AWS Cloud Migration",
         description:
           "See how we plan discovery, landing zones, data movement, cutover, rollback, and post-migration validation.",
@@ -242,13 +249,6 @@ export const industryPages: Record<string, IndustryPageContent> = {
           "Review a reference implementation using managed AWS services for deployment, data, security, monitoring, and backup.",
         href: "/monolithic-structure",
         label: "Implementation example",
-      },
-      {
-        title: "DevOps Services",
-        description:
-          "Learn how CI/CD, infrastructure as code, observability, and release controls reduce manual operations.",
-        href: "/devops",
-        label: "Service",
       },
     ],
   },
@@ -356,17 +356,17 @@ export const industryPages: Record<string, IndustryPageContent> = {
     ],
     related: [
       {
+        title: "Multi-Tenant SaaS with Booking, POS, and Stripe",
+        description:
+          "See a multi-tenant, multi-location platform with role-based access, point of sale, split tips, reporting, and Stripe payouts.",
+        href: "/multi-tenant-saas-pos-platform-case-study",
+        label: "Case study",
+      },
+      {
         title: "CI/CD with Argo CD and Helm on Amazon EKS",
         description:
           "See a GitOps delivery example connecting source control, images, Helm releases, and EKS environments.",
         href: "/helm-pipeline",
-        label: "Case study",
-      },
-      {
-        title: "Automated ECS PR Preview Environments",
-        description:
-          "See how isolated preview environments can give product teams earlier feedback before production.",
-        href: "/ecs-pr-preview-environments",
         label: "Case study",
       },
       {
@@ -632,127 +632,127 @@ export const industryPages: Record<string, IndustryPageContent> = {
   },
 
   manufacturing: {
-    eyebrow: "Cloud engineering for connected manufacturing",
-    title: "AWS Cloud and DevOps Consulting for Manufacturing",
+    eyebrow: "AI document and drawing processing for manufacturing",
+    title: "AI for Manufacturing Estimating, Takeoff, and Quoting",
     description:
-      "Connect plant, ERP, quality, supply chain, and analytics systems through a reliable cloud platform without ignoring production boundaries, change controls, or operational technology risk.",
-    primaryCta: "Review my cloud and plant boundary",
-    visualTitle: "A controlled path from production data to decisions",
+      "Read drawings, schedules, and documents with AI, cross-check every value, and send anything uncertain to your team for review, so quotes start from verified quantities instead of hours of manual copying.",
+    primaryCta: "Review my estimating workflow",
+    visualTitle: "From drawing set to verified quantities",
     visualLabel:
-      "A manufacturing cloud priority map connecting plant systems, a secure integration layer, and AWS data and application services",
+      "A manufacturing AI priority map connecting drawing and document intake, AI extraction with cross-checks, and estimator review before quoting",
     visualSteps: [
       {
-        title: "Plant and enterprise systems",
-        description: "Machines, gateways, MES, ERP, quality, maintenance, and supply chain tools",
+        title: "Drawings and documents in",
+        description: "Shop and engineering drawings, architectural and MEP sheets, schedules, and supplier documents",
       },
       {
-        title: "Controlled integration boundary",
-        description: "Identity, network segmentation, buffering, schemas, change control, and monitoring",
+        title: "AI extraction with checks",
+        description: "Quantities, dimensions, symbols, and members read, recalculated, and cross-checked",
       },
       {
-        title: "AWS data and applications",
-        description: "Storage, processing, analytics, dashboards, APIs, alerts, and governed access",
+        title: "Estimator review, then quote",
+        description: "Uncertain values flagged for a person, approved data passed to estimating and quoting",
       },
     ],
     overview: {
-      question: "Where does AWS fit in a modern manufacturing environment?",
+      question: "How can AI speed up estimating and takeoff in manufacturing?",
       answer:
-        "AWS can support manufacturing data ingestion, integration, analytics, application hosting, disaster recovery, and centralized operations. CodetoKloud helps define the boundary between operational technology and cloud systems, design reliable data paths, automate cloud application delivery, and add monitoring and security controls without treating the plant network like a conventional web environment.",
+        "AI can read the drawings and documents that estimators copy by hand, such as truss shop drawings or architectural plans, and turn quantities, dimensions, and members into structured data. The reliable approach pairs extraction with deterministic checks: recalculate derived values, compare drawings that should agree, and send anything uncertain to a person. CodetoKloud builds these readers as web applications connected to your estimating process and runs them on secure cloud or hybrid infrastructure.",
       bestFit:
-        "Manufacturers connecting sites and systems, modernizing plant-facing applications, building data platforms, or improving a hybrid Kubernetes or cloud operating model.",
+        "Manufacturers, component suppliers, and construction companies whose estimators spend hours copying quantities from drawing sets, schedules, or documents before every quote.",
       firstConversation:
-        "We start with one production or data workflow, the systems and sites involved, connectivity limits, ownership, change windows, and business consequence of failure.",
+        "We look at a sample drawing set or document batch, the data your estimate needs, where errors cost the most, and who signs off today.",
     },
     problems: [
       {
-        title: "Plant and enterprise data stays fragmented",
+        title: "Estimators copy data by hand",
         description:
-          "Different protocols, schemas, site practices, and ownership models make it difficult to create a reliable view across production and business systems.",
+          "Quantities, pitches, spans, and counts are read from drawing sets that can run to hundreds of pages, then typed into estimating tools one value at a time.",
       },
       {
-        title: "Connectivity and change windows are constrained",
+        title: "Drawings arrive in many formats",
         description:
-          "A design that assumes constant bandwidth or routine production access can fail when a site disconnects or a change requires plant approval.",
+          "Different design programs, scanned pages, and values embedded as images make simple text extraction unreliable.",
       },
       {
-        title: "Cloud and operational boundaries are weak",
+        title: "A wrong number reaches the quote",
         description:
-          "Unclear identity, network, vendor access, patching, and monitoring responsibilities can increase cyber and production risk.",
+          "A misread quantity or dimension can flow into labor, material, and pricing calculations before anyone notices.",
       },
     ],
     capabilities: [
       {
-        title: "Hybrid cloud and Kubernetes",
+        title: "AI drawing and document extraction",
         description:
-          "Design connectivity, workload placement, cluster operations, storage, and recovery across sites and cloud environments.",
+          "Readers that identify the source program, find the pages that matter, and extract quantities, dimensions, and members, with OCR for values stored as images.",
+        href: "/ai-workflow-automation",
+        label: "Explore AI workflow automation",
+      },
+      {
+        title: "Validation and human review",
+        description:
+          "Recalculate derived values, compare drawings that should agree, and route anything uncertain to an estimator to approve instead of guessing.",
+        href: "/ai",
+        label: "Explore AI development",
+      },
+      {
+        title: "Estimating and internal tools",
+        description:
+          "Web applications where estimators review extracted data, correct detections, and see totals update before a quote goes out.",
+        href: "/custom-software-development",
+        label: "Explore custom software",
+      },
+      {
+        title: "Hybrid cloud and secure infrastructure",
+        description:
+          "Run AI applications on AWS or across sites with Kubernetes, access control, logging, and recovery planned with your plant and IT teams.",
         href: "/kubernetes",
         label: "Explore Kubernetes consulting",
       },
-      {
-        title: "AWS data platform foundations",
-        description:
-          "Create governed ingestion, storage, processing, access, and observability patterns for manufacturing data products.",
-        href: "/cloud-service",
-        label: "Explore cloud infrastructure",
-      },
-      {
-        title: "Controlled application delivery",
-        description:
-          "Use infrastructure as code and deployment automation while respecting plant schedules, approvals, and rollback needs.",
-        href: "/devops",
-        label: "Explore DevOps",
-      },
-      {
-        title: "Cloud and OT boundary review",
-        description:
-          "Assess access, segmentation, secrets, logging, vulnerability handling, and responsibility across connected environments.",
-        href: "/security-and-compliance",
-        label: "Explore security services",
-      },
     ],
     caveat: {
-      title: "Production safety and OT governance come first",
+      title: "Estimators keep the final say",
       description:
-        "Cloud changes must follow the manufacturer's approved safety, quality, vendor, and operational change processes. Frameworks such as NIST, IEC 62443, and CMMC may be relevant depending on products and contracts, but applicability and conformance require organization-specific review. CodetoKloud scopes technical work with the responsible plant, security, compliance, and engineering teams.",
+        "AI extraction reduces manual copying, but it does not replace engineering or estimating judgment. Values that fail a check or come from OCR stay flagged until a person approves them, and pricing and labor rules remain under your team's control. Plant safety, quality, and change processes still apply to any system that connects to production environments.",
     },
     engagement: [
       {
-        title: "Define one operational boundary",
+        title: "Start with a sample drawing set",
         description:
-          "Map systems, protocols, data ownership, connectivity, access, safety constraints, and change authority for a selected workflow.",
+          "Review real drawings or documents, the fields your estimate needs, and the checks that prove a value is right.",
       },
       {
-        title: "Design and test a bounded pilot",
+        title: "Build the reader and the review screen",
         description:
-          "Validate data flow, failure handling, security, observability, and support responsibilities before expanding scope.",
+          "Extract, validate, and flag values on real jobs, with estimators approving anything the system cannot confirm.",
       },
       {
-        title: "Standardize what worked",
+        title: "Connect it to how you quote",
         description:
-          "Turn the validated design into reusable infrastructure, deployment, monitoring, and operating patterns for additional sites.",
+          "Pass approved data into estimating, labor, or quoting steps, then add drawing formats and document types as the team gains confidence.",
       },
     ],
     related: [
+      {
+        title: "AI Drawing Extraction for Truss Estimating",
+        description:
+          "See an AI reader that pulls quantities, pitch, span, plates, and members from truss drawings and routes uncertain values to a person for approval.",
+        href: "/ai-truss-drawing-extraction-case-study",
+        label: "Case study",
+      },
+      {
+        title: "AI Quantity Takeoff from Architectural Drawings",
+        description:
+          "See an estimating application that reads very large architectural and MEP sheets and produces a quantity takeoff, with about 95% model accuracy and estimators reviewing the rest.",
+        href: "/case-studies#ai-construction-takeoff",
+        label: "Project",
+      },
       {
         title: "Hybrid Cloud Kubernetes over a WireGuard Mesh",
         description:
           "See a hybrid implementation joining sites with encrypted networking, GitOps, distributed storage, and Kubernetes.",
         href: "/hybrid-cloud-kubernetes-case-study",
         label: "Case study",
-      },
-      {
-        title: "AWS Cloud Migration",
-        description:
-          "Review our approach to discovery, dependency planning, landing zones, data movement, cutover, and validation.",
-        href: "/cloud-migration",
-        label: "Service",
-      },
-      {
-        title: "Security and Compliance Engineering",
-        description:
-          "Learn how technical controls are scoped, implemented, tested, and documented around a workload.",
-        href: "/security-and-compliance",
-        label: "Service",
       },
     ],
   },
@@ -1262,127 +1262,127 @@ export const industryPages: Record<string, IndustryPageContent> = {
   },
 
   realEstate: {
-    eyebrow: "Cloud engineering for real estate technology",
-    title: "AWS Cloud Engineering for Real Estate Platforms",
+    eyebrow: "AI automation for property management and real estate",
+    title: "AI Automation for Property Management and Real Estate Teams",
     description:
-      "Modernize listing, tenant, transaction, property management, valuation, and operations platforms with reliable AWS infrastructure, secure integrations, and repeatable delivery.",
-    primaryCta: "Review my real estate platform",
-    visualTitle: "Property workflows connected through a reliable platform",
+      "Automate lease renewals, owner and tenant emails, lead follow-up, and listing work with AI agents that connect to systems such as AppFolio, keep staff in control of every decision, and run on secure cloud infrastructure.",
+    primaryCta: "Find my first AI workflow",
+    visualTitle: "From property data to a decision staff approve",
     visualLabel:
-      "A real estate cloud priority map connecting customer and property workflows, an integrated AWS platform, and dependable operations",
+      "A real estate AI priority map connecting property systems, an AI agent that prepares the work, and staff who approve each action",
     visualSteps: [
       {
-        title: "Property and customer workflows",
-        description: "Listings, leasing, tenants, transactions, maintenance, valuation, and reporting",
+        title: "Property systems of record",
+        description: "AppFolio or another property platform, leases, owners, tenants, listings, and spreadsheets",
       },
       {
-        title: "Integrated AWS platform",
-        description: "Applications, APIs, identity, data services, document flows, and automated delivery",
+        title: "AI agent prepares the work",
+        description: "Flags upcoming renewals, gathers lease details, drafts emails, and scores and summarizes leads",
       },
       {
-        title: "Dependable operations",
-        description: "Data access, monitoring, recovery, integration health, scaling, and cost ownership",
+        title: "Staff approve and act",
+        description: "Approved decisions sync back to the system of record with a full history",
       },
     ],
     overview: {
-      question: "How does AWS engineering support real estate platforms?",
+      question: "How can AI help property management and real estate teams?",
       answer:
-        "AWS engineering provides the infrastructure, integrations, delivery automation, data controls, and operating visibility behind real estate applications. CodetoKloud helps teams improve the path between listing, tenant, transaction, property, document, and analytics systems so customer-facing workflows remain reliable and product changes are easier to ship.",
+        "AI helps real estate teams with the repetitive work around leases, owners, tenants, and leads. An AI agent can watch a property system for leases entering a renewal window, gather the details, and draft owner and tenant emails, while staff send them, record decisions, and approve pricing. CodetoKloud builds these agents into role-based web apps connected to platforms such as AppFolio, and runs them on secure, monitored cloud infrastructure.",
       bestFit:
-        "PropTech products, brokerages, property managers, operators, marketplaces, and data teams with custom applications or important AWS workloads.",
+        "Property managers, real estate operators, brokerages, and PropTech teams with repetitive leasing, owner, tenant, or lead work, and a property system or spreadsheets they rely on today.",
       firstConversation:
-        "We review one listing, leasing, tenant, transaction, or property workflow and the applications, data, integrations, access, and support model behind it.",
+        "We pick one workflow, such as renewals, owner updates, or lead follow-up, and review the systems, data, people, and approval steps behind it.",
     },
     problems: [
       {
-        title: "Critical data is spread across systems",
+        title: "Renewals and follow-ups live in spreadsheets",
         description:
-          "Listing feeds, property systems, documents, payments, CRM, identity, and analytics may disagree or fail without clear integration ownership.",
+          "Teams track leases, owners, and tenants in growing spreadsheets, so renewal dates and follow-ups slip when someone is busy or out.",
       },
       {
-        title: "Customer workflows inherit legacy limits",
+        title: "The same emails are written by hand",
         description:
-          "Older application and database designs can make search, portal, mobile, reporting, and transaction improvements slow or fragile.",
+          "Owner renewal requests, tenant offers, confirmations, and lead replies are written one at a time, even though most follow the same pattern.",
       },
       {
-        title: "Access grows across properties and partners",
+        title: "Property data sits in several places",
         description:
-          "Tenant, owner, broker, vendor, staff, and support access requires deliberate separation, review, logging, and data retention.",
+          "Leases, pricing, listings, leads, and documents are split across the property platform, inboxes, and spreadsheets, so updates get entered more than once.",
       },
     ],
     capabilities: [
       {
-        title: "Platform and application modernization",
+        title: "AppFolio integration and automation",
         description:
-          "Choose practical migration, managed service, container, API, and data changes around the current product and integration landscape.",
-        href: "/cloud-migration",
-        label: "Explore cloud migration",
+          "Sync property, lease, owner, and tenant data from AppFolio into the tools your team works in, and push approved updates such as renewal pricing back through its API.",
+        href: "/appfolio-ai-automation",
+        label: "Explore AppFolio automation",
       },
       {
-        title: "Reliable AWS infrastructure",
+        title: "AI agents with staff approval",
         description:
-          "Improve networking, scaling, data services, backups, recovery, monitoring, and operational ownership.",
-        href: "/cloud-service",
-        label: "Explore cloud infrastructure",
+          "Agents that flag work, gather context, and draft emails or next steps, with staff approving every action that reaches an owner, a tenant, or the system of record.",
+        href: "/ai-agent-development",
+        label: "Explore AI agent development",
       },
       {
-        title: "Repeatable product delivery",
+        title: "Property operations and listing platforms",
         description:
-          "Automate application and infrastructure changes with consistent environments, testing, deployment, and rollback.",
-        href: "/devops",
-        label: "Explore DevOps",
+          "Role-based operations apps, owner and tenant portals, listing marketplaces, and AI search that ranks homes by how well they match a buyer's request.",
+        href: "/custom-software-development",
+        label: "Explore custom software",
       },
       {
-        title: "Identity and data safeguards",
+        title: "Secure cloud and data safeguards",
         description:
-          "Strengthen access, secrets, encryption, logging, vulnerability handling, and evidence across applications and integrations.",
+          "Access control, encryption, logging, backups, and monitoring for tenant, owner, and payment data, on infrastructure you own.",
         href: "/security-and-compliance",
         label: "Explore security services",
       },
     ],
     caveat: {
-      title: "Data and transaction obligations vary by workflow",
+      title: "People keep authority over pricing, offers, and housing decisions",
       description:
-        "Privacy, fair housing, payment, document retention, accessibility, consumer, and regional requirements may apply differently across listing, leasing, sales, tenant, and property operations. CodetoKloud implements scoped technical safeguards. Your legal, compliance, and business teams determine policy and regulatory obligations.",
+        "Rent pricing, renewal offers, tenant communication, and lead handling can carry fair housing, privacy, consumer, and regional obligations. The AI systems we build draft and prepare the work, and staff approve decisions before anything reaches an owner, a tenant, or the system of record. CodetoKloud implements the technical safeguards. Your legal, compliance, and business teams set policy and regulatory obligations.",
     },
     engagement: [
       {
-        title: "Trace the property workflow",
+        title: "Map one property workflow",
         description:
-          "Map users, applications, feeds, documents, data stores, access, dependencies, failure impact, and support ownership.",
+          "Trace the steps, systems, data, people, and approvals behind renewals, owner updates, or lead follow-up.",
       },
       {
-        title: "Prioritize the platform work",
+        title: "Build a working first version",
         description:
-          "Separate immediate reliability and security fixes from integration, data, and modernization investments.",
+          "Connect your property system, add the AI steps, and test them on real records with staff reviewing every output.",
       },
       {
-        title: "Deliver without disrupting operations",
+        title: "Expand what works",
         description:
-          "Implement in phases, validate data and integrations, prepare rollback, and document ongoing support.",
+          "Add the next workflow on the same platform, with monitoring, audit history, and access controls already in place.",
       },
     ],
     related: [
       {
-        title: "Scalable AWS Architecture for a Monolithic Application",
+        title: "AI Leasing Renewal Agent for Property Operations",
         description:
-          "Review a managed AWS architecture for improving a mature application without requiring an immediate rewrite.",
-        href: "/monolithic-structure",
-        label: "Implementation example",
+          "See a property operations platform synced with AppFolio, with an AI agent that flags upcoming renewals and drafts owner and tenant emails for staff approval.",
+        href: "/ai-leasing-renewal-agent-case-study",
+        label: "Case study",
       },
       {
-        title: "AWS Cloud Migration",
+        title: "AI-Powered Real Estate Brokerage Website",
         description:
-          "See our approach to discovery, dependency planning, landing zones, data movement, cutover, and validation.",
-        href: "/cloud-migration",
-        label: "Service",
+          "A white-label product where buyers search in plain English, a 24/7 assistant answers from listing data and books viewings, and agents see every lead scored and summarized.",
+        href: "/case-studies#ai-real-estate-brokerage",
+        label: "White-label product",
       },
       {
-        title: "Security and Compliance Engineering",
+        title: "Global Property Listing Marketplace",
         description:
-          "Learn how we implement and document scoped access, data, logging, and delivery controls.",
-        href: "/security-and-compliance",
-        label: "Service",
+          "A live marketplace where owners list homes for rent or sale and pay to boost listings, and buyers search by country, save favorites, and chat with sellers.",
+        href: "/case-studies#property-listing-marketplace",
+        label: "Live project",
       },
     ],
   },

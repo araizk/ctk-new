@@ -23,8 +23,7 @@ export const FOOTER_DATA = {
     { name: "Email", link: "#" },
   ],
   addressCol: {
-    addressOne: "CodetoKloud Inc PO Box 9165 \n Naperville, IL 60567",
-    addressTwo: "+1 (309) 590-3617",
+    addressOne: "Hyderabad, India",
   },
   otherPages: [{ name: "Privacy Policy", link: "/privacy-policy" }],
   socialCol: getFooterSocialLinks(),

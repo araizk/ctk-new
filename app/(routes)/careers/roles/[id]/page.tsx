@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { createServerClient } from "@/lib/supabase";
+import TrackedApplyLink from "@/app/components/TrackedApplyLink";
 import { SITE_URL } from "@/lib/structured-data";
 import type { Components } from "react-markdown";
 
@@ -200,14 +201,16 @@ export default async function RoleDetailPage({
 
           <div className="pt-4 flex flex-wrap gap-3">
             {role.apply_url ? (
-              <Link
+              <TrackedApplyLink
                 href={role.apply_url}
+                role={role.title}
+                method="apply_button"
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-full px-6 py-3 bg-[#13233a] text-white font-semibold hover:bg-[#101d2e] transition-colors"
               >
                 Apply now
-              </Link>
+              </TrackedApplyLink>
             ) : null}
             <Link
               href="/careers#open-roles"

@@ -9,6 +9,46 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // today's date on every build and makes crawlers distrust the lastmod signal.
   const LAST_MODIFIED = new Date("2026-07-06");
   const REFRESHED_LAST_MODIFIED = new Date("2026-08-20");
+  // AI + software development repositioning (homepage, AI and dev services).
+  const AI_REFRESH_LAST_MODIFIED = new Date("2026-11-30");
+  const AI_REFRESH_ROUTES = new Set([
+    "/ai",
+    "/ai-agent-development",
+    "/generative-ai-development",
+    "/ai-workflow-automation",
+    "/llmops",
+    "/custom-software-development",
+    "/saas-development",
+    "/what-is-an-ai-agent",
+    "/rag-vs-fine-tuning",
+    "/ai-agents-vs-rpa",
+    "/ai-development-cost",
+    "/ai-leasing-renewal-agent-case-study",
+    "/ai-lead-conversion-agent-case-study",
+    "/ai-truss-drawing-extraction-case-study",
+    "/secure-ai-coding-agent-sandbox-case-study",
+    "/multi-tenant-saas-pos-platform-case-study",
+    "/ai-invoice-capture-odoo-case-study",
+    // Integration pages, AI-first industry pages, and redesigned dev pages.
+    "/appfolio-ai-automation",
+    "/gohighlevel-ai-automation",
+    "/quickbooks-ai-automation",
+    "/odoo-ai-automation",
+    "/n8n-ai-automation",
+    "/real-estate",
+    "/manufacturing",
+    "/mobile-app",
+    "/web-solutions",
+  ]);
+  // AI and software case studies rank below the core service pages.
+  const AI_CASE_STUDY_ROUTES = new Set([
+    "/ai-leasing-renewal-agent-case-study",
+    "/ai-lead-conversion-agent-case-study",
+    "/ai-truss-drawing-extraction-case-study",
+    "/secure-ai-coding-agent-sandbox-case-study",
+    "/multi-tenant-saas-pos-platform-case-study",
+    "/ai-invoice-capture-odoo-case-study",
+  ]);
   const REFRESHED_ROUTES = new Set([
     "/ai",
     "/automated_deployment",
@@ -58,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     {
       url: baseUrl,
-      lastModified: REFRESHED_LAST_MODIFIED,
+      lastModified: AI_REFRESH_LAST_MODIFIED,
       changeFrequency: "weekly" as const,
       priority: 1,
     },
@@ -76,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/case-studies`,
-      lastModified: REFRESHED_LAST_MODIFIED,
+      lastModified: AI_REFRESH_LAST_MODIFIED,
       changeFrequency: "monthly" as const,
       priority: 0.85,
     },
@@ -115,6 +155,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Service routes
   const serviceRoutes = [
     "/ai",
+    "/ai-agent-development",
+    "/generative-ai-development",
+    "/ai-workflow-automation",
+    "/llmops",
+    "/custom-software-development",
+    "/saas-development",
+    // Platform integrations
+    "/appfolio-ai-automation",
+    "/gohighlevel-ai-automation",
+    "/quickbooks-ai-automation",
+    "/odoo-ai-automation",
+    "/n8n-ai-automation",
     "/automated_deployment",
     "/aws-scalable-secure",
     "/cloud-migration",
@@ -148,6 +200,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ui-ux",
     "/web-solutions",
     // Case studies
+    "/ai-leasing-renewal-agent-case-study",
+    "/ai-lead-conversion-agent-case-study",
+    "/ai-truss-drawing-extraction-case-study",
+    "/secure-ai-coding-agent-sandbox-case-study",
+    "/multi-tenant-saas-pos-platform-case-study",
+    "/ai-invoice-capture-odoo-case-study",
     "/ecs-pr-preview-environments",
     "/goagalia-healthcare-workforce-management",
     "/soc-2-healthcare-aws-case-study",
@@ -188,13 +246,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/kubernetes-consulting-cost",
     "/cloud-migration-cost",
     "/soc-2-cost",
+    // AI guides
+    "/what-is-an-ai-agent",
+    "/rag-vs-fine-tuning",
+    "/ai-agents-vs-rpa",
+    "/ai-development-cost",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: REFRESHED_ROUTES.has(route)
-      ? REFRESHED_LAST_MODIFIED
-      : LAST_MODIFIED,
+    lastModified: AI_REFRESH_ROUTES.has(route)
+      ? AI_REFRESH_LAST_MODIFIED
+      : REFRESHED_ROUTES.has(route)
+        ? REFRESHED_LAST_MODIFIED
+        : LAST_MODIFIED,
     changeFrequency: "monthly" as const,
-    priority: 0.7,
+    // AI and software development pages are the primary commercial focus.
+    priority: AI_CASE_STUDY_ROUTES.has(route)
+      ? 0.8
+      : AI_REFRESH_ROUTES.has(route)
+        ? 0.9
+        : 0.7,
   }));
 
   // Dynamic blog routes

@@ -68,11 +68,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://codetokloud.com"),
   title: {
     default:
-      "CodetoKloud | AWS Cloud, DevOps & AI Automation Consulting",
+      "CodetoKloud | AI Automation, Software Development & DevOps",
     template: "%s",
   },
   description:
-    "CodetoKloud is a US-registered IT consulting company and AWS Advanced Tier Partner providing cloud infrastructure, DevOps, AI automation, full-stack development, and compliance services (SOC 2, HIPAA, PCI DSS).",
+    "CodetoKloud is an AI automation, software development, and DevOps company and AWS Advanced Tier Partner. We build AI agents, LLM applications, custom software, and secure cloud platforms that run in production.",
   icons: {
     icon: [
       {
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "CodetoKloud",
     description:
-      "CodetoKloud is a US-registered IT consulting company and AWS Advanced Tier Partner providing cloud infrastructure, DevOps, AI automation, full-stack development, and compliance services (SOC 2, HIPAA, PCI DSS).",
+      "CodetoKloud is an AI automation, software development, and DevOps company and AWS Advanced Tier Partner. We build AI agents, LLM applications, custom software, and secure cloud platforms that run in production.",
     images: [
       {
         url: "https://opengraph.b-cdn.net/production/images/dd5c0828-1890-4d85-8051-5fac6878e7ce.png?token=8F3WOtV6fyrJjvXYeTMLY4rjWwtjMDd_JLbEhytH9CE&height=630&width=1200&expires=33293625957",
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CodetoKloud",
     description:
-      "CodetoKloud is a US-registered IT consulting company and AWS Advanced Tier Partner providing cloud infrastructure, DevOps, AI automation, full-stack development, and compliance services (SOC 2, HIPAA, PCI DSS).",
+      "CodetoKloud is an AI automation, software development, and DevOps company and AWS Advanced Tier Partner. We build AI agents, LLM applications, custom software, and secure cloud platforms that run in production.",
     images: [
       {
         url: "https://opengraph.b-cdn.net/production/images/dd5c0828-1890-4d85-8051-5fac6878e7ce.png?token=8F3WOtV6fyrJjvXYeTMLY4rjWwtjMDd_JLbEhytH9CE&height=630&width=1200&expires=33293625957",
@@ -124,7 +124,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google Analytics gtag.js */}
+        {/*
+          gtag.js, loaded once for BOTH destinations.
+
+          The Ads ID must be listed here as well as in the config calls below,
+          otherwise `send_to: 'AW-…'` has no destination to send to and the
+          conversion is dropped silently. See lib/analytics.ts for the events.
+        */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-RRB63EKL29"
           strategy="afterInteractive"
@@ -134,25 +140,12 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+
+            // GA4 property, for reporting and key events.
             gtag('config', 'G-RRB63EKL29');
-          `}
-        </Script>
-        
-        {/* Google Ads Conversion Tracking */}
-        <Script id="google-ads-conversion" strategy="afterInteractive">
-          {`
-            function gtag_report_conversion(url) {
-              var callback = function () {
-                if (typeof(url) != 'undefined') {
-                  window.location = url;
-                }
-              };
-              gtag('event', 'conversion', {
-                  'send_to': 'AW-17577411888/L_BtCI_VgaYbELCKyL1B',
-                  'event_callback': callback
-              });
-              return false;
-            }
+
+            // Google Ads, for conversion import and bidding.
+            gtag('config', 'AW-17577411888');
           `}
         </Script>
       </head>

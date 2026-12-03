@@ -91,7 +91,7 @@ const HeroSection = ({
   imageSrc,
   imageAlt,
   cover = false,
-  buttonText = "Book an AWS review",
+  buttonText = "Book a strategy call",
   buttonLink = "/contact",
 }: HeroSectionProps) => {
   const isAnchorLink = Boolean(buttonLink?.startsWith("#"));

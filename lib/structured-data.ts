@@ -24,26 +24,19 @@ export const organizationSchema = {
   name: "CodetoKloud",
   legalName: "CodetoKloud Inc",
   url: SITE_URL,
-  telephone: "+1-309-590-3617",
   priceRange: "$$",
   logo: {
     "@type": "ImageObject",
     url: `${SITE_URL}/Images/logo.svg`,
   },
+  slogan: "AI automation and software, engineered for production.",
   description:
-    "CodetoKloud is a US-registered IT consulting company and AWS Advanced Tier Partner providing cloud infrastructure (AWS), DevOps, AI automation, full-stack development, and compliance services (SOC 2, HIPAA, PCI DSS).",
+    "CodetoKloud is an AI automation, software development, and DevOps company and AWS Advanced Tier Services Partner based in Hyderabad, India. It builds AI agents, LLM and RAG applications, AI workflow automation, custom software and SaaS products, and the secure AWS, DevOps, and Kubernetes platforms they run on.",
   address: {
     "@type": "PostalAddress",
-    postOfficeBoxNumber: "9165",
-    addressLocality: "Naperville",
-    addressRegion: "IL",
-    postalCode: "60567",
-    addressCountry: "US",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 41.7508,
-    longitude: -88.1535,
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    addressCountry: "IN",
   },
   areaServed: "US",
   // Aggregate of 9 verified Clutch reviews (see utils/data/testimonials.ts).
@@ -55,10 +48,21 @@ export const organizationSchema = {
     worstRating: "1",
   },
   knowsAbout: [
-    "AWS cloud infrastructure",
-    "DevOps",
     "AI automation",
-    "Full-stack development",
+    "AI agent development",
+    "Generative AI",
+    "Large language model applications",
+    "Retrieval-augmented generation",
+    "LLMOps",
+    "Custom software development",
+    "SaaS development",
+    "Web application development",
+    "Mobile app development",
+    "DevOps",
+    "Kubernetes",
+    "Amazon EKS",
+    "AWS cloud infrastructure",
+    "Amazon Bedrock",
     "SOC 2 compliance",
     "HIPAA compliance",
     "PCI DSS compliance",
@@ -71,7 +75,6 @@ export const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    telephone: "+1-309-590-3617",
     email: "info@codetokloud.com",
     areaServed: "US",
     availableLanguage: "English",
@@ -86,7 +89,7 @@ export const webSiteSchema = {
   url: `${SITE_URL}/`,
   name: "CodetoKloud",
   description:
-    "AWS cloud, DevOps, Kubernetes, FinOps, AI automation, and compliance engineering services from CodetoKloud.",
+    "AI automation, AI agent development, custom software development, DevOps, and AWS cloud engineering services from CodetoKloud.",
   inLanguage: "en-US",
   publisher: { "@id": ORG_ID },
   copyrightHolder: { "@id": ORG_ID },
@@ -98,9 +101,9 @@ export const homePageSchema = {
   "@type": "WebPage",
   "@id": HOME_PAGE_ID,
   url: `${SITE_URL}/`,
-  name: "AWS DevOps and Kubernetes Consulting | CodetoKloud",
+  name: "AI Automation, Software Development & DevOps | CodetoKloud",
   description:
-    "CodetoKloud is an AWS Advanced Tier Services Partner in Naperville providing DevOps, Kubernetes, cloud migration, FinOps, and compliance engineering across the United States.",
+    "CodetoKloud builds AI agents, LLM applications, AI workflow automation, and custom software, and runs the DevOps and AWS cloud platforms behind them, for companies in the United States and other countries.",
   inLanguage: "en-US",
   isPartOf: { "@id": WEBSITE_ID },
   about: { "@id": ORG_ID },
@@ -110,10 +113,34 @@ export const homePageSchema = {
 
 const homeServiceItems = [
   {
-    name: "AWS architecture and migration",
+    name: "AI agent development",
     description:
-      "AWS landing zones, networks, data services, backups, and tested cloud migration plans.",
-    path: "/cloud-service",
+      "Custom AI agents that call tools and APIs and complete multi-step business tasks with approvals, audit logs, and evaluation.",
+    path: "/ai-agent-development",
+  },
+  {
+    name: "Generative AI and LLM applications",
+    description:
+      "RAG knowledge assistants, copilots, and generative AI product features grounded in company data with citations.",
+    path: "/generative-ai-development",
+  },
+  {
+    name: "AI workflow automation",
+    description:
+      "Document processing, request triage, data entry, and back-office automation connected to existing business systems.",
+    path: "/ai-workflow-automation",
+  },
+  {
+    name: "Custom software and SaaS development",
+    description:
+      "Web platforms, SaaS products, internal tools, APIs, and integrations built with CI/CD and secure cloud infrastructure.",
+    path: "/custom-software-development",
+  },
+  {
+    name: "Mobile app development",
+    description:
+      "Native and cross-platform mobile applications with secure AWS backends, analytics, and release automation.",
+    path: "/mobile-app",
   },
   {
     name: "DevOps and CI/CD",
@@ -128,22 +155,16 @@ const homeServiceItems = [
     path: "/kubernetes",
   },
   {
+    name: "LLMOps and AI infrastructure",
+    description:
+      "Evaluation pipelines, tracing, guardrails, cost controls, and secure AWS infrastructure for AI in production.",
+    path: "/llmops",
+  },
+  {
     name: "Security and compliance engineering",
     description:
       "Technical cloud controls and evidence for SOC 2, HIPAA, and PCI DSS programs.",
     path: "/security-and-compliance",
-  },
-  {
-    name: "AWS FinOps",
-    description:
-      "AWS cost visibility, tagging, rightsizing, commitment planning, and cost-aware architecture.",
-    path: "/finops",
-  },
-  {
-    name: "AI workflows on AWS",
-    description:
-      "Secure AI applications and workflow automation built around defined business use cases and measurable outcomes.",
-    path: "/ai",
   },
 ] as const;
 
@@ -152,11 +173,11 @@ export const homeServiceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": HOME_SERVICE_ID,
-  name: "AWS Cloud, DevOps, and Kubernetes Consulting",
-  serviceType: "Cloud infrastructure and software delivery consulting",
+  name: "AI Automation, Software Development, and DevOps Services",
+  serviceType: "AI development, software development, and DevOps consulting",
   url: `${SITE_URL}/`,
   description:
-    "CodetoKloud designs, migrates, secures, and operates AWS cloud infrastructure for companies across the United States.",
+    "CodetoKloud builds AI agents, LLM applications, AI workflow automation, and custom software, and designs, secures, and operates the DevOps and AWS cloud platforms they run on.",
   provider: { "@id": ORG_ID },
   areaServed: {
     "@type": "Country",
@@ -164,7 +185,7 @@ export const homeServiceSchema = {
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "CodetoKloud cloud engineering services",
+    name: "CodetoKloud AI, software, and DevOps services",
     itemListElement: homeServiceItems.map((item) => ({
       "@type": "Offer",
       url: `${SITE_URL}${item.path}`,
@@ -353,6 +374,10 @@ export interface CaseStudyInput {
   /** Route path, e.g. "/ecs-pr-preview-environments" */
   path: string;
   image?: string;
+  /** ISO date, e.g. "2026-11-30" */
+  datePublished?: string;
+  /** ISO date; defaults to datePublished when omitted */
+  dateModified?: string;
 }
 
 /** Builds an Article schema for a case study, authored by the Organization. */
@@ -361,6 +386,8 @@ export function caseStudySchema({
   description,
   path,
   image,
+  datePublished,
+  dateModified,
 }: CaseStudyInput) {
   const url = `${SITE_URL}${path}`;
   const normalizedImage = image
@@ -374,6 +401,9 @@ export function caseStudySchema({
     headline: title,
     description,
     ...(normalizedImage ? { image: normalizedImage } : {}),
+    ...(datePublished
+      ? { datePublished, dateModified: dateModified ?? datePublished }
+      : {}),
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     author: {
@@ -470,27 +500,37 @@ export const homepageFaqItems = [
   {
     question: "What does CodetoKloud do?",
     answer:
-      "CodetoKloud designs, migrates, secures, and operates AWS cloud infrastructure. Core services include DevOps and CI/CD automation, Kubernetes and Amazon EKS, cloud migration, FinOps, and technical controls for SOC 2, HIPAA, and PCI DSS programs.",
+      "CodetoKloud is an AI automation, software development, and DevOps company. We build AI agents, LLM and RAG applications, AI workflow automation, custom software, SaaS products, and mobile apps, and we design, secure, and operate the AWS, DevOps, and Kubernetes platforms they run on.",
   },
   {
-    question: "Is CodetoKloud an AWS Partner?",
+    question: "What kinds of AI automation does CodetoKloud build?",
     answer:
-      "Yes. CodetoKloud is an AWS Advanced Tier Services Partner based in Naperville, Illinois.",
+      "Common projects include document and invoice processing, support ticket triage and resolution, internal knowledge assistants with cited answers, sales and CRM automation, voice and call intelligence, and AI features inside SaaS products. Each one is built with evaluations, guardrails, human approval for sensitive actions, and monitoring.",
   },
   {
-    question: "Which companies does CodetoKloud work with?",
+    question: "Why choose an AI partner that also does DevOps?",
     answer:
-      "CodetoKloud works with SaaS and ISV teams, healthcare companies, fintech and payments businesses, and growing digital platforms that need reliable cloud infrastructure.",
+      "Most AI projects stall between demo and production because reliability, security, deployment, and cost control are missing. CodetoKloud's DevOps and cloud engineering background means AI ships with CI/CD, infrastructure as code, evaluation pipelines, tracing, and budgets, on infrastructure your company owns.",
+  },
+  {
+    question: "Which AI models and platforms do you work with?",
+    answer:
+      "CodetoKloud is model-agnostic. We work with OpenAI, Anthropic Claude, Amazon Bedrock, and open-weight models such as Llama and Mistral, and choose by measured quality, latency, privacy, and cost on each use case. We are an AWS Advanced Tier Services Partner, so AWS is our primary cloud.",
+  },
+  {
+    question: "Do you build custom software and SaaS products?",
+    answer:
+      "Yes. CodetoKloud builds web platforms, customer portals, internal tools, APIs and integrations, SaaS products, and mobile apps, using stacks such as React, Next.js, TypeScript, Node.js, Python, and PostgreSQL. Delivery includes CI/CD, cloud infrastructure, and documentation, and clients own the code.",
   },
   {
     question: "How does an engagement start?",
     answer:
-      "Start with a focused 30-minute review of your cloud, delivery, Kubernetes, cost, or compliance concern. CodetoKloud confirms fit within one business day and identifies three practical priorities before a larger engagement is proposed.",
+      "Start with a 30-minute strategy call about the workflow, product, or platform you want to improve. CodetoKloud confirms fit within one business day and recommends a focused first step, such as an AI opportunity assessment, a proof of value on real data, or a scoped build.",
   },
   {
-    question: "Does CodetoKloud work across the United States?",
+    question: "Where is CodetoKloud based, and who do you work with?",
     answer:
-      "Yes. CodetoKloud is headquartered in Naperville, Illinois and serves clients across the United States through remote and collaborative delivery.",
+      "CodetoKloud is based in Hyderabad, India, and works remotely with companies in the United States and other countries, including SaaS and software companies, healthcare, fintech and financial services, professional services, and growing businesses with operations-heavy teams.",
   },
 ] as const satisfies readonly FaqItem[];
 
@@ -538,18 +578,95 @@ export const coreServiceSchemas: Record<string, ReturnType<typeof serviceSchema>
       "Kubernetes and Amazon EKS consulting from CodetoKloud, an AWS Advanced Tier Partner, EKS cluster design, GitOps with ArgoCD, Helm packaging, autoscaling, observability, cost optimization, and security hardening.",
   }),
   "/ai": serviceSchema({
-    name: "AWS AI Automation and GenAI Development",
-    serviceType: "AI workflow and application development",
+    name: "AI Automation and AI Development Services",
+    serviceType: "AI development and automation",
     path: "/ai",
     description:
-      "CodetoKloud designs and builds AI workflows on AWS for document processing, retrieval, and task automation, tied to trusted data, security requirements, and measurable business outcomes.",
+      "CodetoKloud designs, builds, and operates AI agents, LLM applications, and AI workflow automation with evaluations, guardrails, integrations, and secure cloud deployment.",
+  }),
+  "/ai-agent-development": serviceSchema({
+    name: "AI Agent Development",
+    serviceType: "AI agent development",
+    path: "/ai-agent-development",
+    description:
+      "CodetoKloud builds custom AI agents that plan, call tools and APIs, and complete multi-step business tasks with permissions, human approval steps, audit logs, and evaluation.",
+  }),
+  "/generative-ai-development": serviceSchema({
+    name: "Generative AI and LLM Application Development",
+    serviceType: "Generative AI development",
+    path: "/generative-ai-development",
+    description:
+      "CodetoKloud builds retrieval-augmented generation (RAG) assistants, copilots, and generative AI product features grounded in company data, with citations, access control, and evaluation.",
+  }),
+  "/ai-workflow-automation": serviceSchema({
+    name: "AI Workflow Automation",
+    serviceType: "Business process automation with AI",
+    path: "/ai-workflow-automation",
+    description:
+      "CodetoKloud automates document processing, request triage, data entry, and back-office workflows with AI connected to existing business systems and human review for exceptions.",
+  }),
+  "/appfolio-ai-automation": serviceSchema({
+    name: "AppFolio AI Automation and Integrations",
+    serviceType: "AppFolio integration and AI automation",
+    path: "/appfolio-ai-automation",
+    description:
+      "CodetoKloud builds AI agents and custom tools around AppFolio for property management teams, including lease renewal preparation, owner and tenant email drafting, server-side data sync, and approved updates back to AppFolio, with staff approving every decision.",
+  }),
+  "/gohighlevel-ai-automation": serviceSchema({
+    name: "GoHighLevel AI Automation",
+    serviceType: "GoHighLevel integration and AI agent development",
+    path: "/gohighlevel-ai-automation",
+    description:
+      "CodetoKloud builds AI SMS agents, AI voice booking, multi-source lead intake, and control dashboards around GoHighLevel (HighLevel), with business rules, escalation conditions, and one-click human takeover.",
+  }),
+  "/quickbooks-ai-automation": serviceSchema({
+    name: "QuickBooks AI Automation",
+    serviceType: "QuickBooks integration and AI workflow automation",
+    path: "/quickbooks-ai-automation",
+    description:
+      "CodetoKloud builds AI automations that read vendor invoices and receipts from email and shared folders, validate vendors, totals, and duplicates, and create bills in QuickBooks Online through the Accounting API, with exceptions routed to a bookkeeper.",
+  }),
+  "/odoo-ai-automation": serviceSchema({
+    name: "Odoo AI Automation and Integrations",
+    serviceType: "Odoo integration and AI automation",
+    path: "/odoo-ai-automation",
+    description:
+      "CodetoKloud builds AI document capture, vendor bill automation, custom integrations, and offline-first mobile apps for Odoo, with validation, human review, and idempotent writes through Odoo's external API.",
+  }),
+  "/n8n-ai-automation": serviceSchema({
+    name: "n8n Automation and AI Workflow Development",
+    serviceType: "Workflow automation development",
+    path: "/n8n-ai-automation",
+    description:
+      "CodetoKloud builds n8n workflows and AI agent automations with error workflows, retries, human approval steps, and monitoring, and self-hosts n8n in the client's AWS account when required.",
+  }),
+  "/llmops": serviceSchema({
+    name: "LLMOps and AI Infrastructure on AWS",
+    serviceType: "LLMOps and MLOps consulting",
+    path: "/llmops",
+    description:
+      "CodetoKloud runs AI applications in production with evaluation pipelines, prompt and model versioning, tracing, guardrails, cost controls, CI/CD, and secure AWS infrastructure.",
+  }),
+  "/custom-software-development": serviceSchema({
+    name: "Custom Software Development",
+    serviceType: "Custom software development",
+    path: "/custom-software-development",
+    description:
+      "CodetoKloud builds custom web platforms, internal tools, APIs, and system integrations with CI/CD, secure cloud infrastructure, and AI features designed into the architecture.",
+  }),
+  "/saas-development": serviceSchema({
+    name: "SaaS Product Development",
+    serviceType: "SaaS development",
+    path: "/saas-development",
+    description:
+      "CodetoKloud plans, builds, and scales SaaS products with multi-tenant architecture, authentication, billing, AI features, observability, and AWS infrastructure.",
   }),
   "/web-solutions": serviceSchema({
-    name: "Custom Web Application Development on AWS",
+    name: "Custom Web Application Development",
     serviceType: "Web application development",
     path: "/web-solutions",
     description:
-      "CodetoKloud builds SaaS products, customer portals, dashboards, APIs, and web applications with AWS infrastructure, CI/CD, accessibility, performance, and security in scope.",
+      "CodetoKloud builds customer portals, SaaS products, internal tools, dashboards, and marketplaces with TypeScript and Next.js on AWS, with CI/CD, accessibility, performance, and AI features in scope.",
   }),
   "/security-and-compliance": serviceSchema({
     name: "Compliance & Security",
@@ -601,11 +718,11 @@ export const coreServiceSchemas: Record<string, ReturnType<typeof serviceSchema>
       "Cloud and DevOps consulting and advisory from CodetoKloud, an AWS Advanced Tier Partner, architecture reviews, roadmaps, and hands-on guidance for teams building on AWS.",
   }),
   "/mobile-app": serviceSchema({
-    name: "Custom Mobile App Development with AWS",
+    name: "Mobile App Development for iOS and Android",
     serviceType: "Mobile application development",
     path: "/mobile-app",
     description:
-      "CodetoKloud plans and builds native and cross-platform mobile applications with product discovery, accessible UX, secure AWS backends, analytics, launch support, and CI/CD.",
+      "CodetoKloud builds native and cross-platform iOS and Android apps with React Native, Expo, and SwiftUI, plus secure backends, offline sync, AI features, store releases, and CI/CD.",
   }),
   "/ui-ux": serviceSchema({
     name: "UI/UX Design for SaaS, Web, and Mobile",
@@ -657,11 +774,11 @@ export const industryServiceSchemas: Record<
       "AWS infrastructure for healthcare and HealthTech with encryption, access controls, audit logging, resilience, and technical safeguards that support HIPAA programs.",
   }),
   "/manufacturing": serviceSchema({
-    name: "AWS Cloud and Data Platforms for Manufacturing",
-    serviceType: "Manufacturing cloud engineering",
+    name: "AI Estimating and Drawing Extraction for Manufacturing",
+    serviceType: "Manufacturing AI document processing",
     path: "/manufacturing",
     description:
-      "AWS infrastructure connecting manufacturing applications, operational data, analytics, and delivery workflows with practical security, reliability, and cost controls.",
+      "AI that extracts quantities, dimensions, and members from manufacturing and construction drawings, cross-checks the values, and routes uncertain ones to estimators, running on secure cloud or hybrid infrastructure.",
   }),
   "/non-profits": serviceSchema({
     name: "AWS Cloud and DevOps for Nonprofits",
@@ -685,11 +802,11 @@ export const industryServiceSchemas: Record<
       "AWS architecture, DevOps automation, security, and managed support for client portals, delivery workflows, data platforms, and cloud operations.",
   }),
   "/real-estate": serviceSchema({
-    name: "AWS Cloud and Software for Real Estate",
-    serviceType: "Real estate cloud and software engineering",
+    name: "AI Automation and Software for Real Estate",
+    serviceType: "Real estate AI automation and software development",
     path: "/real-estate",
     description:
-      "Secure AWS infrastructure and delivery automation for real estate platforms, tenant portals, integrations, and operational data workflows.",
+      "AI agents, workflow automation, and software for property management and real estate teams, including AppFolio integrations, lease renewal automation, and lead follow-up, with staff approval and secure cloud infrastructure.",
   }),
   "/saas-isv": serviceSchema({
     name: "AWS, DevOps, and Amazon EKS for SaaS and ISVs",

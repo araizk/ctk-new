@@ -266,29 +266,62 @@ export const pageFaqs: Record<string, FaqItem[]> = {
 
   "/ai": [
     {
-      question: "Can you deploy AI applications in the cloud?",
+      question: "Does CodetoKloud build AI agents and AI automation?",
       answer:
-        "Yes. We deploy AI applications on scalable cloud infrastructure with secure APIs, containerization, monitoring, and automated deployment pipelines.",
+        "Yes. CodetoKloud builds AI agents that call tools and take approved actions in business systems, retrieval-augmented generation (RAG) assistants, AI workflow automation for documents and requests, and AI features inside SaaS and web products. Each system ships with evaluations, guardrails, monitoring, and cost tracking.",
     },
     {
-      question: "Do you integrate AI models into existing applications?",
+      question: "Can you add AI to our existing applications and tools?",
       answer:
-        "Yes. We integrate AI capabilities into web applications, mobile apps, APIs, and internal business systems based on your workflow requirements.",
+        "Yes. Most AI projects connect to systems you already use, such as CRMs, ERPs, help desks, document stores, databases, and internal APIs. We can also build AI features directly into your web, mobile, or SaaS codebase.",
     },
     {
-      question: "Can you build AI automation workflows?",
+      question: "Which AI models and platforms do you work with?",
       answer:
-        "Yes. We create AI-powered automation workflows that connect business systems, process documents, generate content, analyze data, and automate repetitive tasks.",
+        "We are model-agnostic and work with OpenAI, Anthropic Claude, Amazon Bedrock, and open-weight models such as Llama and Mistral. We choose by measured quality, latency, privacy, and cost on your use case, and design systems so the model can change later.",
     },
     {
-      question: "Which AI platforms do you work with?",
+      question: "How do you keep AI accurate and safe in production?",
       answer:
-        "We work with leading AI platforms and APIs depending on project requirements, including cloud-hosted AI services and modern large language model integrations.",
+        "We ground answers in approved sources with citations, validate outputs against schemas, require human approval for sensitive actions, and test every release against an evaluation set built from real cases. Production systems are traced and monitored for quality, drift, and cost.",
     },
     {
-      question: "Can AI be deployed securely?",
+      question: "Can AI run inside our own AWS account?",
       answer:
-        "Yes. We help deploy AI systems using secure infrastructure, access controls, API security, monitoring, and scalable cloud architecture.",
+        "Yes, when the use case allows it. Models can run through Amazon Bedrock or self-hosted inference in your AWS account, with retrieval indexes, logs, and application data kept in your environment and protected by least-privilege access.",
+    },
+    {
+      question: "How do we start an AI project with CodetoKloud?",
+      answer:
+        "Book a 30-minute strategy call. We confirm fit within one business day, then usually recommend an AI opportunity assessment or a focused proof of value on your real data before any larger build.",
+    },
+  ],
+
+  "/custom-software-development": [
+    {
+      question: "What kind of software does CodetoKloud build?",
+      answer:
+        "CodetoKloud builds custom web platforms, customer portals, internal tools and dashboards, APIs and integrations, SaaS products, and mobile apps. Common stacks include React, Next.js, TypeScript, Node.js, Python, PostgreSQL, and React Native, deployed on AWS.",
+    },
+    {
+      question: "Do you build SaaS products from scratch?",
+      answer:
+        "Yes. We take SaaS products from first release to enterprise readiness, including multi-tenant architecture, authentication with SSO and roles, subscriptions and billing, AI features, observability, and the controls needed for SOC 2.",
+    },
+    {
+      question: "Who owns the code and infrastructure?",
+      answer:
+        "You do. Repositories, cloud accounts, deployment configuration, and documentation belong to your organization from the first commit, and we plan the handoff so your team can operate and extend the software.",
+    },
+    {
+      question: "Can you take over or improve an existing codebase?",
+      answer:
+        "Yes. We start with a technical review of the code, architecture, delivery pipeline, and infrastructure, then fix the highest-risk issues first and modernize in stages rather than defaulting to a rewrite.",
+    },
+    {
+      question: "Do you support software after launch?",
+      answer:
+        "Yes. We offer ongoing development, monitoring, maintenance, security updates, and cloud operations after launch, or a documented handoff to your in-house team.",
     },
   ],
 
@@ -324,12 +357,12 @@ export const pageFaqs: Record<string, FaqItem[]> = {
     {
       question: "What does CodetoKloud do?",
       answer:
-        "CodetoKloud provides cloud engineering, DevOps consulting, infrastructure automation, Kubernetes, cloud migrations, AI infrastructure, and managed cloud services for businesses of all sizes.",
+        "CodetoKloud is an AI automation, software development, and DevOps company. We build AI agents, LLM applications, workflow automation, custom software, and SaaS products, and run the AWS, Kubernetes, and DevOps platforms they depend on.",
     },
     {
       question: "Which industries do you work with?",
       answer:
-        "We work with startups, SaaS companies, healthcare organizations, fintech businesses, e-commerce platforms, and other organizations that rely on secure, scalable cloud infrastructure.",
+        "We work with startups, SaaS companies, healthcare organizations, fintech and financial services businesses, professional services firms, and operations-heavy teams that want AI and software they can rely on.",
     },
     {
       question: "Do you work with businesses worldwide?",

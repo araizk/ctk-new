@@ -6,7 +6,7 @@
  */
 
 import { createServerClient } from "@/lib/supabase";
-import { LOCAL_BLOG_CATEGORY, LOCAL_BLOGS } from "@/lib/local-blogs";
+import { LOCAL_BLOG_CATEGORIES, LOCAL_BLOGS } from "@/lib/local-blogs";
 
 export { stripMarkdown } from "@/lib/markdown";
 
@@ -176,21 +176,24 @@ export async function getAllCategories(): Promise<Category[]> {
 
     if (error) {
       console.error("Error fetching categories:", error);
-      return [LOCAL_BLOG_CATEGORY];
+      return [...LOCAL_BLOG_CATEGORIES];
     }
     const remoteCategories = (data as Category[]) || [];
-    return remoteCategories.some(
-      (category) =>
-        category.id === LOCAL_BLOG_CATEGORY.id ||
-        category.name.toLowerCase() === LOCAL_BLOG_CATEGORY.name.toLowerCase(),
-    )
-      ? remoteCategories
-      : [...remoteCategories, LOCAL_BLOG_CATEGORY].sort((a, b) =>
-          a.name.localeCompare(b.name),
-        );
+    // Add each code-defined category unless Supabase already has it.
+    const missingLocal = LOCAL_BLOG_CATEGORIES.filter(
+      (local) =>
+        !remoteCategories.some(
+          (category) =>
+            category.id === local.id ||
+            category.name.toLowerCase() === local.name.toLowerCase(),
+        ),
+    );
+    return [...remoteCategories, ...missingLocal].sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
   } catch (error) {
     console.error("Error fetching categories:", error);
-    return [LOCAL_BLOG_CATEGORY];
+    return [...LOCAL_BLOG_CATEGORIES];
   }
 }
 
