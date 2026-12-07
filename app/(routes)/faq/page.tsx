@@ -7,10 +7,12 @@ export const metadata = pageMetadata("/faq");
 
 // Topic groups, in display order. Each maps to its Q&A set in lib/faqs.ts.
 const groups = [
-  { title: "Cloud Services", key: "/cloud-service" },
+  { title: "AI Automation & Agents", key: "/ai" },
+  { title: "Software Development", key: "/custom-software-development" },
+  { title: "Web Development", key: "/web-solutions" },
   { title: "DevOps", key: "/devops" },
   { title: "Kubernetes & EKS", key: "/kubernetes" },
-  { title: "AI & Automation", key: "/ai" },
+  { title: "Cloud Services", key: "/cloud-service" },
   { title: "Security & Compliance", key: "/security-and-compliance" },
   { title: "HIPAA Compliance", key: "/hipaa-compliance" },
   { title: "SOC 2 Compliance", key: "/soc-2-compliance" },
@@ -30,8 +32,9 @@ export default function FaqPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-lg text-gray-600">
-            Answers about CodetoKloud&apos;s cloud, DevOps, AI, and security
-            services. Open a topic to see all of its questions.
+            Answers about CodetoKloud&apos;s AI automation, software
+            development, DevOps, cloud, and security services. Open a topic to
+            see all of its questions.
           </p>
         </header>
 

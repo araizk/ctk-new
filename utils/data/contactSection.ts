@@ -1,7 +1,7 @@
 import { getContactSocialLinks } from "./socialMedia";
 
 export const CONTACT_SECTION_DATA = {
-  title: "Tell us your AWS priority",
+  title: "Tell us what you want to build",
   backgroundImage: "/Images/ConactUs.webp",
 
   formFields: [
@@ -30,7 +30,7 @@ export const CONTACT_SECTION_DATA = {
       id: "message",
       label: "Message",
       type: "textarea",
-      placeholder: "What would you like us to review? (optional)",
+      placeholder: "What would you like to build, automate, or fix? (optional)",
       required: false,
       rows: 2,
     },
@@ -43,7 +43,7 @@ export const CONTACT_SECTION_DATA = {
   },
 
   submitButton: {
-    text: "Request my AWS review",
+    text: "Request my strategy call",
     className:
       "bg-[#000] text-white px-7 py-2 rounded-full shadow hover:bg-[#16324f]/90 transition-colors cursor-pointer",
   },
@@ -52,7 +52,7 @@ export const CONTACT_SECTION_DATA = {
     {
       id: "location",
       title: "Location:",
-      content: ["CodetoKloud Inc PO Box 9165 ", "Naperville, IL 60567"],
+      content: ["Hyderabad, India"],
       type: "text",
     },
     {
@@ -62,14 +62,6 @@ export const CONTACT_SECTION_DATA = {
       type: "link",
       href: "mailto:info@codetokloud.com",
       className: "text-[#16324f] underline text-xl",
-    },
-    {
-      id: "phone",
-      title: "Phone Number:",
-      content: ["+1 (309) 590-3617"],
-      type: "link",
-      href: "tel:+13095903617",
-      className: "text-[#16324f] text-xl",
     },
   ],
 

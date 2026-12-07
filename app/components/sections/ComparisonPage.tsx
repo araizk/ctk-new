@@ -21,6 +21,12 @@ export interface ComparisonData {
   recommendation: { title: string; body: string }[];
   faq: FaqItem[];
   crossLinks?: { name: string; href: string }[];
+  /** Hero button label. Defaults to the AWS wording used by cloud guides. */
+  heroButtonText?: string;
+  /** Alt text for the hero illustration. Defaults to the page title. */
+  heroImageAlt?: string;
+  /** Sentence shown before the recommendation link. */
+  recommendationNote?: string;
 }
 
 export default function ComparisonPage({ data }: { data: ComparisonData }) {
@@ -30,7 +36,8 @@ export default function ComparisonPage({ data }: { data: ComparisonData }) {
         title={data.heroTitle}
         description={data.intro}
         imageSrc={data.heroImage}
-        buttonText="Talk to an AWS expert"
+        imageAlt={data.heroImageAlt}
+        buttonText={data.heroButtonText || "Talk to an AWS expert"}
         buttonLink="/contact"
       />
 
@@ -108,8 +115,8 @@ export default function ComparisonPage({ data }: { data: ComparisonData }) {
             ))}
           </div>
           <p className="text-center text-gray-600 mt-10 max-w-3xl mx-auto">
-            Not sure which fits your workload? CodetoKloud, an AWS Advanced Tier
-            Partner, helps teams choose and then builds it.{" "}
+            {data.recommendationNote ||
+              "Not sure which fits your workload? CodetoKloud, an AWS Advanced Tier Partner, helps teams choose and then builds it."}{" "}
             <Link
               href="/contact"
               className="text-[#16212e] font-semibold underline hover:no-underline"

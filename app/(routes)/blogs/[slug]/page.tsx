@@ -111,12 +111,12 @@ export default async function BlogPostPage({
   });
   const relatedBlogs = getRelatedLocalBlogs(blog.related_slugs || []);
   const cta = blog.cta || {
-    heading: "Turn this guidance into a practical cloud plan",
-    body: "Bring your AWS, DevOps, Kubernetes, security, or AI automation concern to a focused 30-minute review. We will confirm fit and identify three useful priorities.",
-    primaryLabel: "Book an AWS review",
+    heading: "Turn this guidance into a practical plan",
+    body: "Bring your AI automation, software, DevOps, cloud, or security priority to a focused 30-minute call. We will confirm fit and identify three useful next steps.",
+    primaryLabel: "Book a strategy call",
     primaryHref: "/contact",
-    secondaryLabel: "Explore DevOps services",
-    secondaryHref: "/devops",
+    secondaryLabel: "Explore AI services",
+    secondaryHref: "/ai",
   };
 
   return (

@@ -19,6 +19,12 @@ export interface DefinitionData {
   faq: FaqItem[];
   crossLinks?: { name: string; href: string }[];
   ctaHeading?: string;
+  /** CTA paragraph. Defaults to the cloud review wording. */
+  ctaBody?: string;
+  /** Hero button label. */
+  heroButtonText?: string;
+  /** Alt text for the hero illustration. Defaults to the page title. */
+  heroImageAlt?: string;
 }
 
 export default function DefinitionPage({ data }: { data: DefinitionData }) {
@@ -28,7 +34,8 @@ export default function DefinitionPage({ data }: { data: DefinitionData }) {
         title={data.heroTitle}
         description={data.intro}
         imageSrc={data.heroImage}
-        buttonText="Book a free consultation"
+        imageAlt={data.heroImageAlt}
+        buttonText={data.heroButtonText || "Book a free consultation"}
         buttonLink="/contact"
       />
 
@@ -88,8 +95,8 @@ export default function DefinitionPage({ data }: { data: DefinitionData }) {
             {data.ctaHeading || "Talk to an AWS expert"}
           </h2>
           <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-            Tell us what you are working on and we will review your setup and
-            recommend the highest-impact next steps, with no obligation.
+            {data.ctaBody ||
+              "Tell us what you are working on and we will review your setup and recommend the highest-impact next steps, with no obligation."}
           </p>
           <Link
             href="/contact"

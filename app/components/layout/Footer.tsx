@@ -78,9 +78,6 @@ const Footer = () => {
               <p className="text-[#CCCBC9] mb-1 mt-4 whitespace-pre-line">
                 {FOOTER_DATA.addressCol.addressOne}
               </p>
-              <p className="text-[#CCCBC9] ">
-                {FOOTER_DATA.addressCol.addressTwo}
-              </p>
             </div>
           </div>
         </div>

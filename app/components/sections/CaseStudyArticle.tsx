@@ -192,7 +192,7 @@ export default function CaseStudyArticle({ data }: { data: CaseStudyData }) {
             href="/contact"
             className="inline-block rounded-full bg-white text-[#0d1526] font-semibold px-8 py-3 hover:bg-gray-100 transition-colors"
           >
-            Book an AWS review
+            Book a strategy call
           </Link>
         </div>
       </section>

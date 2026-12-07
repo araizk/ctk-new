@@ -38,12 +38,14 @@ const values = [
 ];
 
 const whatWeDo = [
-  { name: "Cloud Infrastructure (AWS)", href: "/cloud-service" },
+  { name: "AI Automation & Development", href: "/ai" },
+  { name: "AI Agent Development", href: "/ai-agent-development" },
+  { name: "Custom Software Development", href: "/custom-software-development" },
+  { name: "SaaS Development", href: "/saas-development" },
   { name: "DevOps & CI/CD", href: "/devops" },
   { name: "Kubernetes & Amazon EKS", href: "/kubernetes" },
+  { name: "Cloud Infrastructure (AWS)", href: "/cloud-service" },
   { name: "Security & Compliance", href: "/security-and-compliance" },
-  { name: "AI Automation", href: "/ai" },
-  { name: "Full-Stack Development", href: "/web-solutions" },
 ];
 
 const featured = [
@@ -69,7 +71,7 @@ export default function AboutUsPage() {
     <div>
       <HeroSection
         title="About CodetoKloud"
-        description="CodetoKloud is a US-registered IT consulting company and AWS Advanced Tier Partner based in Naperville, Illinois. We help businesses design, build, secure, and run production cloud infrastructure."
+        description="CodetoKloud is an AI automation, software development, and DevOps company and AWS Advanced Tier Partner based in Hyderabad, India. We build AI agents, custom software, and the secure cloud platforms they run on."
         imageSrc="/Images/aboutus/aboutHeader.png"
         buttonText="Book a free consultation"
         buttonLink="/contact"
@@ -86,15 +88,18 @@ export default function AboutUsPage() {
             Who we are
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed">
-            We are a team of cloud and DevOps engineers who build infrastructure
-            that is scalable, secure, and cost-efficient. As an AWS Advanced Tier
-            Partner, we work with startups and established companies to modernize
-            on AWS, automate delivery, run Kubernetes, and meet compliance
-            requirements like SOC 2, HIPAA, and PCI DSS.
+            We are a team of software, AI, and DevOps engineers. We build AI
+            agents, LLM applications, workflow automation, and custom software,
+            and we run the cloud platforms underneath them. As an AWS Advanced
+            Tier Partner, we work with startups and established companies to
+            ship AI and software that hold up in production, with security and
+            compliance requirements like SOC 2, HIPAA, and PCI DSS built in.
           </p>
           <p className="text-base text-gray-600 leading-relaxed mt-4">
-            The difference shows up in the results: real production platforms,
-            with real numbers behind them.
+            Because one team owns the whole path from idea to production, there
+            are no handoffs between an AI shop, a dev agency, and an operations
+            contractor. The difference shows up in the results: real production
+            systems, with real numbers behind them.
           </p>
         </div>
       </section>

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/structured-data";
+import { OG_CARDS, ogCardImageUrl } from "@/lib/og-cards";
 
 /**
  * Per-page SEO/GEO metadata (unique title + description per route).
  *
  * Copy is derived from each page's existing hero content plus verbatim business
- * facts (US-registered IT consulting company, AWS Advanced Tier Partner,
- * Bolingbrook/Addison IL). Edit titles/descriptions here in one place.
+ * facts (AI, software, and DevOps company, AWS Advanced Tier Partner, based in
+ * Hyderabad, India). Edit titles/descriptions here in one place.
  */
 
 interface PageMeta {
@@ -40,14 +41,69 @@ const PAGES: Record<string, PageMeta> = {
       "Kubernetes and Amazon EKS consulting from CodetoKloud, an AWS Advanced Tier Partner: EKS cluster design, GitOps with ArgoCD, Helm, autoscaling, observability, cost optimization, and security hardening.",
   },
   "/ai": {
-    title: "AWS AI Automation & GenAI Development | CodetoKloud",
+    title: "AI Automation & AI Development Services | CodetoKloud",
     description:
-      "Design and build secure AI workflows on AWS for document processing, retrieval, and task automation, tied to trusted data and measurable business outcomes.",
+      "AI agents, LLM apps, and workflow automation built for production, with evals, guardrails, and secure cloud deployment, from an AWS Advanced Tier Partner.",
+  },
+  "/ai-agent-development": {
+    title: "AI Agent Development Company | CodetoKloud",
+    description:
+      "Custom AI agents that use tools, follow your rules, and complete multi-step work across CRM, ERP, and support systems, with approvals, audit logs, and evals.",
+  },
+  "/generative-ai-development": {
+    title: "Generative AI & LLM App Development | CodetoKloud",
+    description:
+      "RAG knowledge assistants, copilots, and generative AI features on OpenAI, Claude, or Amazon Bedrock, grounded in your data with citations and access control.",
+  },
+  "/ai-workflow-automation": {
+    title: "AI Workflow Automation Services | CodetoKloud",
+    description:
+      "Automate document processing, email and ticket triage, data entry, and back-office work with AI that fits your systems and routes exceptions to people.",
+  },
+  "/appfolio-ai-automation": {
+    title: "AppFolio AI Automation and Integrations | CodetoKloud",
+    description:
+      "AI agents and custom tools around AppFolio for property managers: lease renewals, owner and tenant emails, and approved updates synced back to AppFolio.",
+  },
+  "/gohighlevel-ai-automation": {
+    title: "GoHighLevel AI Automation and AI Agents | CodetoKloud",
+    description:
+      "AI SMS and voice agents around GoHighLevel that reply to every lead, follow up, book appointments, and hand off to your team with one-click takeover.",
+  },
+  "/quickbooks-ai-automation": {
+    title: "QuickBooks AI Automation for Invoices | CodetoKloud",
+    description:
+      "AI that reads vendor invoices from email, checks vendors, totals, and duplicates, and creates bills in QuickBooks Online, with exceptions sent for review.",
+  },
+  "/odoo-ai-automation": {
+    title: "Odoo AI Automation and Integrations | CodetoKloud",
+    description:
+      "AI document capture, vendor bill automation, and custom Odoo integrations with validation, human review, and duplicate-safe sync through Odoo's API.",
+  },
+  "/n8n-ai-automation": {
+    title: "n8n Automation and AI Workflow Development | CodetoKloud",
+    description:
+      "n8n workflows and AI agent automations built for production, with self-hosting in your cloud, error workflows, retries, monitoring, and code where it fits.",
+  },
+  "/llmops": {
+    title: "LLMOps & AI Infrastructure on AWS | CodetoKloud",
+    description:
+      "Run AI in production with evaluation pipelines, prompt and model versioning, tracing, guardrails, cost controls, and secure AWS infrastructure.",
+  },
+  "/custom-software-development": {
+    title: "Custom Software Development Company | CodetoKloud",
+    description:
+      "Custom web platforms, internal tools, APIs, and integrations built by senior engineers, with CI/CD, secure cloud, and AI features designed in from day one.",
+  },
+  "/saas-development": {
+    title: "SaaS Development Company: Build & Scale | CodetoKloud",
+    description:
+      "Build and scale SaaS products with multi-tenant architecture, auth, billing, AI features, and AWS infrastructure, from first release to enterprise readiness.",
   },
   "/web-solutions": {
-    title: "Custom Web Application Development on AWS | CodetoKloud",
+    title: "Custom Web Application Development | CodetoKloud",
     description:
-      "Build responsive SaaS products, customer portals, dashboards, APIs, and web applications with secure AWS infrastructure, CI/CD, accessibility, and performance in scope.",
+      "Customer portals, SaaS products, internal tools, and dashboards built with TypeScript and Next.js on AWS, with CI/CD, accessibility, and AI features in scope.",
   },
   "/security-and-compliance": {
     title: "Cloud Security & Compliance: SOC 2, HIPAA, PCI DSS | CodetoKloud",
@@ -87,9 +143,9 @@ const PAGES: Record<string, PageMeta> = {
       "FinOps services from CodetoKloud to optimize AWS cloud spend, improve cost efficiency, and enable sustainable, well-managed growth.",
   },
   "/mobile-app": {
-    title: "Custom Mobile App Development with AWS | CodetoKloud",
+    title: "Mobile App Development for iOS and Android | CodetoKloud",
     description:
-      "Plan and build native or cross-platform mobile applications with product discovery, accessible UX, secure AWS backends, analytics, launch support, and CI/CD.",
+      "iOS and Android apps built with React Native, Expo, or SwiftUI, with secure backends, offline sync, AI features, store releases, and CI/CD you own.",
   },
   "/ui-ux": {
     title: "UI/UX Design for SaaS, Web & Mobile | CodetoKloud",
@@ -124,9 +180,9 @@ const PAGES: Record<string, PageMeta> = {
       "Design and operate AWS infrastructure for healthcare and HealthTech with encryption, access controls, audit logging, resilience, and technical support for HIPAA programs.",
   },
   "/manufacturing": {
-    title: "AWS Cloud & Data Platforms for Manufacturing | CodetoKloud",
+    title: "AI for Manufacturing Estimating & Takeoff | CodetoKloud",
     description:
-      "Connect manufacturing applications, operational data, analytics, and delivery workflows through reliable AWS infrastructure with practical security and cost controls.",
+      "AI that reads drawings and documents, extracts quantities and dimensions, cross-checks every value, and sends uncertain ones to your estimators to approve.",
   },
   "/non-profits": {
     title: "AWS Cloud & DevOps for Nonprofits | CodetoKloud",
@@ -144,9 +200,9 @@ const PAGES: Record<string, PageMeta> = {
       "Modernize client portals, delivery workflows, data platforms, and cloud operations with AWS architecture, DevOps automation, security, and managed support.",
   },
   "/real-estate": {
-    title: "AWS Cloud & Software for Real Estate | CodetoKloud",
+    title: "AI for Property Management & Real Estate | CodetoKloud",
     description:
-      "Build and modernize real estate platforms, tenant portals, integrations, and data workflows on secure AWS infrastructure with reliable delivery automation.",
+      "AI agents and software for property managers and real estate teams: lease renewals, owner and tenant emails, and lead follow-up, synced with AppFolio.",
   },
   "/saas-isv": {
     title: "AWS, DevOps & EKS for SaaS and ISVs | CodetoKloud",
@@ -161,9 +217,9 @@ const PAGES: Record<string, PageMeta> = {
 
   // --- Case studies ---
   "/case-studies": {
-    title: "AWS, DevOps & Kubernetes Case Studies | CodetoKloud",
+    title: "AI, Software & DevOps Case Studies | CodetoKloud",
     description:
-      "Production case studies covering AWS architecture, DevOps, Kubernetes, security, compliance controls, FinOps, and hybrid infrastructure, with project-specific outcomes.",
+      "Production case studies covering AI services, application platforms, AWS, DevOps, Kubernetes, security, and compliance, with project-specific outcomes.",
   },
   "/automated_deployment": {
     title: "Case Study: Automated Deployment of a Financial App | CodetoKloud",
@@ -215,6 +271,37 @@ const PAGES: Record<string, PageMeta> = {
     title: "Case Study: Multi-Brand AWS Fargate Modernization | CodetoKloud",
     description:
       "How CodetoKloud standardized four brands on Amazon ECS Fargate, Aurora MySQL, AWS Amplify, and repeatable delivery, then resolved a production database issue without downtime.",
+  },
+  // AI and software case studies (added with the AI repositioning)
+  "/ai-truss-drawing-extraction-case-study": {
+    title: "AI Truss Drawing Extraction Case Study | CodetoKloud",
+    description:
+      "How we built an AI reader that pulls truss data from engineering and shop drawings, cross-checks every value, and flags uncertain ones for review.",
+  },
+  "/ai-leasing-renewal-agent-case-study": {
+    title: "AI Leasing Renewal Agent Case Study | CodetoKloud",
+    description:
+      "A property operations platform with an AI renewal agent that flags expiring leases, drafts owner and tenant emails, and pushes approved pricing to AppFolio.",
+  },
+  "/ai-lead-conversion-agent-case-study": {
+    title: "AI Lead Conversion Agent Case Study | CodetoKloud",
+    description:
+      "An AI SMS agent that works new leads from Yelp, Google, and other sources through GoHighLevel, follows up on its own, and hands off to staff with one click.",
+  },
+  "/multi-tenant-saas-pos-platform-case-study": {
+    title: "Multi-Tenant SaaS with POS and Stripe | CodetoKloud",
+    description:
+      "A multi-tenant SaaS for barbershops with booking, waitlists, kiosk check-in, point of sale, split tips, inventory, reports, and Stripe payouts.",
+  },
+  "/ai-invoice-capture-odoo-case-study": {
+    title: "AI Invoice Capture App for Odoo | CodetoKloud",
+    description:
+      "A React Native field app that reads supplier invoices with AI, validates totals, works offline, and syncs to Odoo without creating duplicate vendor bills.",
+  },
+  "/secure-ai-coding-agent-sandbox-case-study": {
+    title: "Secure AI Coding Agent Sandbox | CodetoKloud",
+    description:
+      "A proof of concept that runs AI coding agents in short-lived Docker sandboxes with a job queue, time limits, audit logs, and reviewable code diffs.",
   },
   "/eks-gitops-microservices-case-study": {
     title: "Case Study: EKS Microservices Delivery with GitOps | CodetoKloud",
@@ -309,22 +396,22 @@ const PAGES: Record<string, PageMeta> = {
   "/faq": {
     title: "Frequently Asked Questions | CodetoKloud",
     description:
-      "Answers to common questions about CodetoKloud's AWS cloud, DevOps, AI automation, and security & compliance services.",
+      "Answers to common questions about CodetoKloud's AI automation, software development, DevOps, AWS cloud, and security and compliance services.",
   },
   "/aboutus": {
-    title: "About CodetoKloud | AWS Advanced Tier Partner",
+    title: "About CodetoKloud | AI, Software & DevOps Company",
     description:
-      "CodetoKloud is a US-registered IT consulting company and AWS Advanced Tier Partner in Illinois, delivering cloud, DevOps, AI, and compliance solutions.",
+      "CodetoKloud is an AI automation, software development, and DevOps company and AWS Advanced Tier Partner based in Hyderabad, India.",
   },
   "/contact": {
-    title: "Book an AWS Architecture Review | CodetoKloud",
+    title: "Book an AI & Software Strategy Call | CodetoKloud",
     description:
-      "Book a focused 30-minute review for an AWS cloud, DevOps, Amazon EKS, FinOps, migration, security, or compliance priority.",
+      "Book a focused 30-minute call about AI automation, AI agents, custom software, SaaS, DevOps, Kubernetes, or AWS. Fit confirmed within one business day.",
   },
   "/careers": {
     title: "Careers at CodetoKloud",
     description:
-      "Join CodetoKloud, an AWS Advanced Tier Partner in Illinois. Explore open roles in cloud, DevOps, AI, and full-stack development.",
+      "Join CodetoKloud, an AWS Advanced Tier Partner in Hyderabad, India. Explore open roles in cloud, DevOps, AI, and full-stack development.",
   },
   "/privacy-policy": {
     title: "Privacy Policy | CodetoKloud",
@@ -402,6 +489,28 @@ const PAGES: Record<string, PageMeta> = {
   },
 
   // --- Cost guides ---
+  // --- AI guides ---
+  "/what-is-an-ai-agent": {
+    title: "What Is an AI Agent? Definition & Business Uses | CodetoKloud",
+    description:
+      "A plain-English definition of AI agents: how they plan, use tools, and take actions, where they help in business, and how to run one safely in production.",
+  },
+  "/rag-vs-fine-tuning": {
+    title: "RAG vs Fine-Tuning: Which Should You Use? | CodetoKloud",
+    description:
+      "Compare retrieval-augmented generation and fine-tuning on accuracy, freshness, cost, data needs, and maintenance, with a practical recommendation.",
+  },
+  "/ai-agents-vs-rpa": {
+    title: "AI Agents vs RPA: Which Automation Fits? | CodetoKloud",
+    description:
+      "How AI agents and robotic process automation differ in flexibility, reliability, cost, and governance, and when to use each or combine them in one workflow.",
+  },
+  "/ai-development-cost": {
+    title: "How Much Does AI Development Cost? | CodetoKloud",
+    description:
+      "What drives the cost of building AI agents, LLM applications, and AI automation, including scope, data, integrations, evaluation, and ongoing model usage.",
+  },
+
   "/kubernetes-consulting-cost": {
     title: "How Much Does Kubernetes Consulting Cost? | CodetoKloud",
     description:
@@ -442,6 +551,12 @@ export function pageMetadata(path: string): Metadata {
   if (!meta) {
     return {};
   }
+  // Pages with a generated share card (lib/og-cards.ts) use it; others keep
+  // the default brand image.
+  const cardUrl = ogCardImageUrl(path);
+  const image = cardUrl
+    ? { url: cardUrl, alt: OG_CARDS[path].title }
+    : { url: OG_IMAGE, alt: "CodetoKloud" };
   return {
     title: meta.title,
     description: meta.description,
@@ -451,9 +566,15 @@ export function pageMetadata(path: string): Metadata {
       url: `${SITE_URL}${path}`,
       title: meta.title,
       description: meta.description,
-      images: [
-        { url: OG_IMAGE, width: 1200, height: 630, alt: "CodetoKloud" },
-      ],
+      images: [{ ...image, width: 1200, height: 630 }],
+    },
+    // Without this, X and other Twitter-card readers keep the root layout's
+    // generic "CodetoKloud" title and description on every page.
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images: [image],
     },
   };
 }

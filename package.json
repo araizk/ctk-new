@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:leads": "node --experimental-strip-types --no-warnings lib/__tests__/lead-classifier.test.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.828.0",

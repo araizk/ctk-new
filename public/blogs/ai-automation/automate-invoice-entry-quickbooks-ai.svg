@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="qbInvTitle qbInvDesc">
+  <title id="qbInvTitle">Automating invoice entry into QuickBooks with AI</title>
+  <desc id="qbInvDesc">A five-step flow from a new invoice email to a bill in QuickBooks: capture, classify, extract, validate, then post the bill and store the source file. Validation checks run before posting, and exceptions are routed to a person for review.</desc>
+  <defs>
+    <linearGradient id="qbInvBg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EAF4FC"/>
+    </linearGradient>
+    <linearGradient id="qbInvBand" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#163C63"/>
+      <stop offset="1" stop-color="#245D91"/>
+    </linearGradient>
+    <filter id="qbInvShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#17324D" flood-opacity=".11"/>
+    </filter>
+    <marker id="qbInvArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 9 5 1 9Z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .qbt{font-family:Inter,ui-sans-serif,system-ui,sans-serif;fill:#102A43}
+      .qbh{font-size:34px;font-weight:760}
+      .qbsub{font-size:15px;fill:#52677C}
+      .qbcap{font-size:11px;font-weight:760;letter-spacing:1.15px}
+      .qbname{font-size:16px;font-weight:740}
+      .qbmeta{font-size:11.5px;fill:#61758A}
+      .qbcard{fill:#FFFFFF;stroke:#D3E1ED;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#qbInvBg)"/>
+  <rect x="28" y="26" width="1144" height="578" rx="24" fill="none" stroke="#D7E4EF"/>
+  <g class="qbt">
+    <text class="qbh" x="58" y="70">Automating invoice entry into QuickBooks</text>
+    <text class="qbsub" x="58" y="98">AI reads and extracts. Code checks the numbers. People review only the exceptions.</text>
+    <g transform="translate(936 44)">
+      <rect width="206" height="36" rx="18" fill="#E9F8F3"/>
+      <circle cx="19" cy="18" r="5" fill="#0E9F6E"/>
+      <text x="33" y="22" font-size="11" font-weight="750" fill="#087A55">HUMAN REVIEW BUILT IN</text>
+    </g>
+
+    <g transform="translate(50 125)">
+      <rect width="1100" height="70" rx="18" fill="url(#qbInvBand)"/>
+      <circle cx="37" cy="35" r="18" fill="#2B8FE8"/>
+      <path d="M28 28h18v14H28zM28 28l9 7 9-7" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+      <text x="68" y="31" font-size="13" font-weight="760" letter-spacing="1" fill="#BFDFFF">FROM INBOX TO BILL</text>
+      <text x="68" y="51" font-size="13" fill="#FFFFFF">Outlook or Gmail  •  PDFs and scans  •  vendor, dates, totals, line items  •  source file kept with every bill</text>
+    </g>
+
+    <text class="qbcap" x="58" y="228" fill="#2563EB">THE FLOW</text>
+    <g filter="url(#qbInvShadow)">
+      <g transform="translate(58 248)">
+        <rect class="qbcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#E8F2FF"/>
+        <path d="M81 28h22v15H81zM81 28l11 8 11-8" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round"/>
+        <text class="qbname" x="92" y="75" text-anchor="middle">Capture</text>
+        <text class="qbmeta" x="92" y="98" text-anchor="middle">New email and</text>
+        <text class="qbmeta" x="92" y="116" text-anchor="middle">attachments</text>
+      </g>
+      <g transform="translate(283 248)">
+        <rect class="qbcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#F2EAFE"/>
+        <path d="M82 27h20M82 35h20M82 43h12" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="101" cy="43" r="3" fill="#7C3AED"/>
+        <text class="qbname" x="92" y="75" text-anchor="middle">Classify</text>
+        <text class="qbmeta" x="92" y="98" text-anchor="middle">Invoice, statement,</text>
+        <text class="qbmeta" x="92" y="116" text-anchor="middle">or something else</text>
+      </g>
+      <g transform="translate(508 248)">
+        <rect class="qbcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#E9F8F3"/>
+        <path d="M83 24h14l6 6v16H83zM87 34h12M87 40h9" fill="none" stroke="#0E9F6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="qbname" x="92" y="75" text-anchor="middle">Extract</text>
+        <text class="qbmeta" x="92" y="98" text-anchor="middle">Vendor, number,</text>
+        <text class="qbmeta" x="92" y="116" text-anchor="middle">dates, and totals</text>
+      </g>
+      <g transform="translate(733 248)">
+        <rect class="qbcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#FFF2DE"/>
+        <path d="M81 35l7 7 15-17" fill="none" stroke="#E8790A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="qbname" x="92" y="75" text-anchor="middle">Validate</text>
+        <text class="qbmeta" x="92" y="98" text-anchor="middle">Rules in code, not</text>
+        <text class="qbmeta" x="92" y="116" text-anchor="middle">left to the model</text>
+      </g>
+      <g transform="translate(958 248)">
+        <rect class="qbcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#EAF3FB"/>
+        <path d="M80 24h24v22H80zM80 31h24M87 38h10" fill="none" stroke="#1778D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="qbname" x="92" y="75" text-anchor="middle">Post the bill</text>
+        <text class="qbmeta" x="92" y="98" text-anchor="middle">Bill in QuickBooks,</text>
+        <text class="qbmeta" x="92" y="116" text-anchor="middle">source file stored</text>
+      </g>
+    </g>
+    <path d="M242 314H275M467 314H500M692 314H725M917 314H950" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#qbInvArrow)"/>
+
+    <g transform="translate(58 415)">
+      <rect width="516" height="148" rx="19" fill="#EAF3FB" stroke="#BFD8EE"/>
+      <circle cx="31" cy="30" r="15" fill="#1778D0"/>
+      <path d="m24 30 5 5 9-11" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="qbcap" x="56" y="34" fill="#0B5CAD">CHECKS BEFORE POSTING</text>
+      <g transform="translate(22 55)">
+        <rect width="222" height="34" rx="10" fill="#FFFFFF"/><circle cx="17" cy="17" r="5" fill="#1778D0"/><text x="31" y="22" font-size="12" font-weight="690">Lines and tax match total</text>
+        <rect x="250" width="222" height="34" rx="10" fill="#FFFFFF"/><circle cx="267" cy="17" r="5" fill="#1778D0"/><text x="281" y="22" font-size="12" font-weight="690">Vendor matched to a record</text>
+        <rect y="46" width="222" height="34" rx="10" fill="#FFFFFF"/><circle cx="17" cy="63" r="5" fill="#1778D0"/><text x="31" y="68" font-size="12" font-weight="690">No existing duplicate bill</text>
+        <rect x="250" y="46" width="222" height="34" rx="10" fill="#FFFFFF"/><circle cx="267" cy="63" r="5" fill="#1778D0"/><text x="281" y="68" font-size="12" font-weight="690">Dates and currency valid</text>
+      </g>
+    </g>
+    <g transform="translate(598 415)">
+      <rect width="544" height="148" rx="19" fill="#FFF7E8" stroke="#F1CD91"/>
+      <circle cx="31" cy="30" r="15" fill="#F59E0B"/>
+      <path d="M31 21v12M31 39v1" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      <text class="qbcap" x="56" y="34" fill="#A15305">ROUTED TO A PERSON</text>
+      <g transform="translate(22 55)">
+        <rect width="236" height="34" rx="10" fill="#FFFFFF"/><circle cx="17" cy="17" r="5" fill="#E8790A"/><text x="31" y="22" font-size="12" font-weight="690">Low-confidence fields</text>
+        <rect x="264" width="236" height="34" rx="10" fill="#FFFFFF"/><circle cx="281" cy="17" r="5" fill="#E8790A"/><text x="295" y="22" font-size="12" font-weight="690">New or uncertain vendor</text>
+        <rect y="46" width="236" height="34" rx="10" fill="#FFFFFF"/><circle cx="17" cy="63" r="5" fill="#E8790A"/><text x="31" y="68" font-size="12" font-weight="690">Amount above approval limit</text>
+        <rect x="264" y="46" width="236" height="34" rx="10" fill="#FFFFFF"/><circle cx="281" cy="63" r="5" fill="#E8790A"/><text x="295" y="68" font-size="12" font-weight="690">Possible duplicate</text>
+      </g>
+    </g>
+  </g>
+</svg>

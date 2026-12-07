@@ -7,20 +7,20 @@ import BookCall from "@/app/components/sections/BookCall";
  */
 const includes = [
   {
-    title: "AWS architecture and reliability",
-    body: "Review the design decisions that affect availability, recovery, security, and scale.",
+    title: "AI automation opportunities",
+    body: "Identify the workflows where AI agents or automation can save the most time, and what it takes to run them safely.",
   },
   {
-    title: "DevOps, CI/CD, and Amazon EKS",
-    body: "Identify friction in delivery workflows, automation, Kubernetes operations, and rollback paths.",
+    title: "Software and product builds",
+    body: "Scope a custom platform, SaaS product, web or mobile app, or AI feature, with a realistic first release.",
   },
   {
-    title: "Security and compliance controls",
-    body: "Discuss infrastructure gaps related to access, encryption, logging, segmentation, and evidence.",
+    title: "DevOps, cloud, and Kubernetes",
+    body: "Find friction in delivery, reliability, AWS architecture, Amazon EKS operations, and cloud cost.",
   },
   {
-    title: "AWS cost and next priorities",
-    body: "Connect cost visibility and optimization opportunities to the three actions that matter most.",
+    title: "Security and compliance",
+    body: "Discuss access, encryption, logging, and evidence for SOC 2, HIPAA, or PCI DSS, including for AI systems.",
   },
 ];
 
@@ -32,12 +32,12 @@ export default function AuditOffer() {
           FOCUSED REVIEW · NO OBLIGATION
         </span>
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-          What the first AWS review covers
+          What the strategy call covers
         </h2>
         <p className="text-lg text-gray-600 max-w-3xl mb-10">
-          Choose the cloud concern that matters most. We will confirm fit within
-          one business day, schedule a focused 30-minute conversation, and use
-          the discussion to identify three practical next steps.
+          Bring the workflow, product, or platform that matters most. We will
+          confirm fit within one business day, schedule a focused 30-minute
+          conversation, and use it to identify three practical next steps.
         </p>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -59,7 +59,7 @@ export default function AuditOffer() {
 
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
           <p className="text-gray-800 font-medium">
-            Share your AWS priority in the form below.
+            Tell us what you want to build, automate, or fix in the form below.
           </p>
           <BookCall label="Prefer to talk now? Book a call" />
         </div>

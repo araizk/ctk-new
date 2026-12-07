@@ -1,6 +1,12 @@
 import Link from "next/link";
 
 const SERVICES = {
+  "/ai-agent-development": "AI Agent Development",
+  "/generative-ai-development": "Generative AI & LLM Apps",
+  "/ai-workflow-automation": "AI Workflow Automation",
+  "/llmops": "LLMOps & AI Infrastructure",
+  "/custom-software-development": "Custom Software Development",
+  "/saas-development": "SaaS Development",
   "/cloud-service": "AWS Cloud Infrastructure",
   "/consulting-and-advisory": "Cloud Architecture Advisory",
   "/devops": "DevOps and CI/CD",
@@ -8,7 +14,7 @@ const SERVICES = {
   "/security-and-compliance": "Security and Compliance",
   "/cloud-migration": "AWS Cloud Migration",
   "/finops": "AWS FinOps",
-  "/ai": "AI Automation on AWS",
+  "/ai": "AI Automation & Development",
   "/web-solutions": "Web Application Development",
   "/mobile-app": "Mobile App Development",
   "/ui-ux": "UI and UX Design",
@@ -22,10 +28,16 @@ const RELATED_PATHS: Record<string, Array<keyof typeof SERVICES>> = {
   "/security-and-compliance": ["/cloud-service", "/devops", "/kubernetes", "/cloud-migration", "/finops", "/consulting-and-advisory"],
   "/cloud-migration": ["/cloud-service", "/devops", "/security-and-compliance", "/kubernetes", "/finops", "/consulting-and-advisory"],
   "/finops": ["/cloud-service", "/devops", "/kubernetes", "/cloud-migration", "/consulting-and-advisory", "/security-and-compliance"],
-  "/ai": ["/web-solutions", "/cloud-service", "/security-and-compliance", "/devops", "/ui-ux", "/consulting-and-advisory"],
-  "/web-solutions": ["/ui-ux", "/mobile-app", "/cloud-service", "/devops", "/ai", "/security-and-compliance"],
-  "/mobile-app": ["/ui-ux", "/web-solutions", "/cloud-service", "/devops", "/ai", "/security-and-compliance"],
-  "/ui-ux": ["/web-solutions", "/mobile-app", "/ai", "/cloud-service", "/devops", "/consulting-and-advisory"],
+  "/ai": ["/ai-agent-development", "/generative-ai-development", "/ai-workflow-automation", "/llmops", "/custom-software-development", "/saas-development"],
+  "/ai-agent-development": ["/ai", "/ai-workflow-automation", "/generative-ai-development", "/llmops", "/custom-software-development", "/security-and-compliance"],
+  "/generative-ai-development": ["/ai", "/ai-agent-development", "/llmops", "/saas-development", "/custom-software-development", "/security-and-compliance"],
+  "/ai-workflow-automation": ["/ai", "/ai-agent-development", "/generative-ai-development", "/custom-software-development", "/llmops", "/devops"],
+  "/llmops": ["/ai", "/devops", "/kubernetes", "/generative-ai-development", "/cloud-service", "/security-and-compliance"],
+  "/custom-software-development": ["/saas-development", "/web-solutions", "/mobile-app", "/ui-ux", "/ai", "/devops"],
+  "/saas-development": ["/custom-software-development", "/generative-ai-development", "/web-solutions", "/ui-ux", "/devops", "/kubernetes"],
+  "/web-solutions": ["/custom-software-development", "/saas-development", "/ui-ux", "/mobile-app", "/ai", "/devops"],
+  "/mobile-app": ["/custom-software-development", "/ui-ux", "/web-solutions", "/ai", "/cloud-service", "/devops"],
+  "/ui-ux": ["/web-solutions", "/mobile-app", "/saas-development", "/custom-software-development", "/ai", "/consulting-and-advisory"],
 };
 
 /**
@@ -62,7 +74,7 @@ export default function RelatedServices({
             href="/contact"
             className="rounded-full bg-[#0d1526] px-4 py-2.5 text-white transition-colors hover:bg-[#0d1526]/90"
           >
-            Book an AWS review
+            Book a strategy call
           </Link>
         </div>
       </div>

@@ -3,9 +3,9 @@ import JsonLd from "./components/JsonLd";
 import HomeRedesign from "./components/home/HomeRedesign";
 import { homepageSchemas } from "@/lib/structured-data";
 
-const title = "AWS DevOps & Kubernetes Consulting | CodetoKloud";
+const title = "AI Automation, Software Development & DevOps | CodetoKloud";
 const description =
-  "CodetoKloud is an AWS Advanced Tier Services Partner in Naperville for DevOps, Kubernetes, cloud migration, FinOps, and compliance engineering across the US.";
+  "CodetoKloud builds AI agents, LLM apps, workflow automation, and custom software, and runs them on secure AWS and DevOps platforms. AWS Advanced Tier Partner.";
 const socialImage =
   "https://opengraph.b-cdn.net/production/images/dd5c0828-1890-4d85-8051-5fac6878e7ce.png?token=8F3WOtV6fyrJjvXYeTMLY4rjWwtjMDd_JLbEhytH9CE&height=630&width=1200&expires=33293625957";
 
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: socialImage,
         width: 1200,
         height: 630,
-        alt: "CodetoKloud AWS cloud engineering consulting",
+        alt: "CodetoKloud AI automation, software development, and DevOps",
       },
     ],
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: socialImage,
-        alt: "CodetoKloud AWS cloud engineering consulting",
+        alt: "CodetoKloud AI automation, software development, and DevOps",
       },
     ],
   },

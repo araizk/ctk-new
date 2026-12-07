@@ -2,10 +2,59 @@ import Link from "next/link";
 import JsonLd from "@/app/components/JsonLd";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/structured-data";
+import { PROJECTS, PROJECT_CATEGORIES } from "@/lib/projects";
 
 export const metadata = pageMetadata("/case-studies");
 
 const CASE_STUDIES = [
+  {
+    category: "AI Agents and Automation",
+    title: "AI Leasing Renewal Agent on a Property Operations Platform",
+    summary:
+      "A property management company replaced scattered spreadsheets with one role-based platform synced to AppFolio, then added an AI agent that drafts each renewal email and pushes approved pricing back.",
+    outcomes: ["100-day renewal window flagged", "Approved pricing pushed to AppFolio"],
+    href: "/ai-leasing-renewal-agent-case-study",
+  },
+  {
+    category: "AI Agents and Automation",
+    title: "AI Lead Conversion with Human Takeover",
+    summary:
+      "An SMS agent works new leads from Yelp, Google, and other sources through GoHighLevel, follows up automatically, and stops for a person when a conversation needs one.",
+    outcomes: ["One lead model across sources", "One-click human takeover"],
+    href: "/ai-lead-conversion-agent-case-study",
+  },
+  {
+    category: "AI Agents and Automation",
+    title: "AI Drawing Extraction for a Truss Manufacturer",
+    summary:
+      "An AI reader extracts truss data from engineering and shop drawings, cross-checks the two, falls back to AWS Textract OCR for images, and sends anything uncertain to a person.",
+    outcomes: ["5 design programs supported", "Auto-approval only when drawings agree"],
+    href: "/ai-truss-drawing-extraction-case-study",
+  },
+  {
+    category: "AI Agents and Automation",
+    title: "Secure Sandbox for AI Coding Agents",
+    summary:
+      "A proof of concept that runs AI coding agents in short-lived Docker sandboxes behind a job queue, with session time limits, audit logs, and reviewable code diffs.",
+    outcomes: ["Proof of concept", "5-minute session limit"],
+    href: "/secure-ai-coding-agent-sandbox-case-study",
+  },
+  {
+    category: "Software and SaaS",
+    title: "Multi-Tenant SaaS with Booking, POS, and Stripe",
+    summary:
+      "A multi-tenant platform for barbershops covering appointments, waitlists, kiosk check-in, point of sale with split tips, inventory, reporting, and Stripe payouts across locations.",
+    outcomes: ["Multi-tenant and multi-location", "Stripe payments and payouts"],
+    href: "/multi-tenant-saas-pos-platform-case-study",
+  },
+  {
+    category: "Software and SaaS",
+    title: "Offline-First AI Invoice Capture App for Odoo",
+    summary:
+      "Field staff photograph supplier invoices, AI extracts the line items, validation catches misreads, and documents sync to Odoo without creating duplicate vendor bills.",
+    outcomes: ["Works offline", "No duplicate vendor bills"],
+    href: "/ai-invoice-capture-odoo-case-study",
+  },
   {
     category: "Compliance",
     title: "SOC 2 Multi-AZ Healthcare Platform on AWS",
@@ -90,8 +139,8 @@ const CASE_STUDIES = [
     href: "/ecs-pr-preview-environments",
   },
   {
-    category: "AWS and DevOps",
-    title: "VoIP Platform with Call Protection on Kubernetes",
+    category: "AI Agents and Automation",
+    title: "Real-Time AI Call Protection on a VoIP Platform",
     summary:
       "FusionPBX, a voice verification service, monitoring, logs, and a containerized CRM were operated together on Kubernetes.",
     outcomes: ["50% faster release cycles", "40% faster issue resolution"],
@@ -152,22 +201,48 @@ const caseStudySchema = {
   "@type": "CollectionPage",
   "@id": `${SITE_URL}/case-studies/#webpage`,
   url: `${SITE_URL}/case-studies`,
-  name: "AWS, DevOps, Kubernetes, and Compliance Case Studies",
+  name: "AI, Software, DevOps, and Compliance Case Studies",
   description:
-    "Production case studies covering AWS architecture, DevOps, Kubernetes, cloud security, compliance controls, FinOps, and hybrid infrastructure.",
+    "Production case studies covering AI services, application platforms, AWS architecture, DevOps, Kubernetes, cloud security, compliance controls, and hybrid infrastructure.",
   inLanguage: "en-US",
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: CASE_STUDIES.map((study, index) => ({
+    itemListElement: [
+      ...CASE_STUDIES.map((study) => ({
+        url: `${SITE_URL}${study.href}`,
+        name: study.title,
+      })),
+      ...PROJECTS.map((project) => ({
+        url: `${SITE_URL}/case-studies#${project.id}`,
+        name: project.title,
+      })),
+    ].map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${SITE_URL}${study.href}`,
-      name: study.title,
+      ...item,
     })),
   },
 };
 
 function CaseIcon({ category }: { category: string }) {
+  if (category === "AI Agents and Automation") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="5" y="7" width="14" height="11" rx="3" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M12 3v4M9 12h.01M15 12h.01M9.5 15h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (category === "Software and SaaS") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
+        <path d="m9 9-2.5 2.5L9 14M15 9l2.5 2.5L15 14M8 21h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
   if (category === "Compliance") {
     return (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -195,7 +270,7 @@ function CaseIcon({ category }: { category: string }) {
 }
 
 export default function CaseStudiesPage() {
-  const categories = ["Compliance", "AWS and DevOps", "Hybrid Cloud"] as const;
+  const categories = ["AI Agents and Automation", "Software and SaaS", "Compliance", "AWS and DevOps", "Hybrid Cloud"] as const;
 
   return (
     <main className="bg-[#f4f7fb] text-[#16212e]">
@@ -204,13 +279,13 @@ export default function CaseStudiesPage() {
       <section className="border-b border-slate-200 bg-white px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#0972d3]">
-            Production client results
+            Client work and results
           </p>
           <h1 className="mt-5 max-w-5xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-            AWS, DevOps, Kubernetes, and compliance case studies
+            AI, software, DevOps, and compliance case studies
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600 md:text-xl">
-            See the constraints clients brought to CodetoKloud, the architecture and engineering decisions behind each engagement, and the outcomes attributed to that specific project.
+            The problems clients brought to CodetoKloud, what we built, and the outcomes tied to each project. Start with AI agents and automation, then software, cloud, and compliance work, followed by a portfolio of more AI and software projects.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             {categories.map((category) => (
@@ -218,19 +293,25 @@ export default function CaseStudiesPage() {
                 {category}
               </a>
             ))}
+            <a href="#portfolio" className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold hover:border-[#0972d3] hover:text-[#0972d3]">
+              More projects
+            </a>
             <Link href="/contact" className="rounded-full bg-[#ff9900] px-5 py-3 text-sm font-semibold text-[#16212e] hover:bg-[#e88b00]">
-              Book an AWS review
+              Book a strategy call
             </Link>
           </div>
+          <p className="mt-8 font-mono text-sm text-slate-500">
+            {CASE_STUDIES.length} detailed case studies · {PROJECTS.length} more AI and software projects
+          </p>
         </div>
       </section>
 
       <section className="px-5 py-16 md:px-10">
         <div className="mx-auto max-w-6xl rounded-3xl bg-[#16212e] p-8 text-white md:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#78bdf4]">How to read the results</p>
-          <h2 className="mt-3 text-2xl font-bold md:text-3xl">Every metric belongs to the named engagement.</h2>
+          <h2 className="mt-3 text-2xl font-bold md:text-3xl">Every result belongs to the project it describes.</h2>
           <p className="mt-4 max-w-4xl leading-7 text-slate-300">
-            Results depend on the starting architecture, workload, scope, and operating constraints. These examples show how a specific problem was addressed, not a company-wide guarantee for every project.
+            Results depend on the starting point, scope, and constraints of each engagement. These examples show how a specific problem was addressed, not a guarantee for every project. Clients stay anonymous unless they agreed to be named, and proofs of concept, demos, and MVPs are labeled.
           </p>
         </div>
       </section>
@@ -276,14 +357,81 @@ export default function CaseStudiesPage() {
         );
       })}
 
+      <section id="portfolio" className="scroll-mt-24 border-t border-slate-200 bg-white px-5 py-16 md:px-10 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0972d3]">Project portfolio</p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-bold leading-tight md:text-5xl">More AI and software projects</h2>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+            AI agents, workflow automation, document processing, SaaS platforms, and mobile apps our team has designed and built. Each card lists what the system does and the technology behind it.
+          </p>
+
+          {PROJECT_CATEGORIES.map((group) => {
+            const projects = PROJECTS.filter((project) => project.category === group);
+            if (projects.length === 0) return null;
+            return (
+              <div key={group} className="mt-14">
+                <h3 className="flex items-center gap-3 text-xl font-bold md:text-2xl">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-sm bg-gradient-to-br from-[#0972d3] to-[#7b6cff]" />
+                  {group}
+                </h3>
+                <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {projects.map((project) => (
+                    <article
+                      key={project.id}
+                      id={project.id}
+                      className="flex h-full scroll-mt-28 flex-col rounded-3xl border border-slate-200 bg-[#f8fafd] p-6 transition hover:-translate-y-1 hover:border-[#0972d3]/30 hover:bg-white hover:shadow-lg target:border-[#0972d3] target:bg-white target:shadow-lg data-[linked]:border-[#0972d3] data-[linked]:bg-white data-[linked]:shadow-lg"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0b5cad]">{project.tag}</span>
+                        {project.status && (
+                          <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                            {project.status}
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="mt-3 text-lg font-bold leading-snug">{project.title}</h4>
+                      <p className="mt-3 text-[15px] leading-7 text-slate-600">{project.summary}</p>
+                      <ul className="mt-4 flex-1 space-y-2">
+                        {project.highlights.map((h) => (
+                          <li key={h} className="flex gap-2.5 text-sm leading-6 text-slate-700">
+                            <span aria-hidden="true" className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#0972d3]/10 text-[10px] font-bold text-[#0972d3]">
+                              ✓
+                            </span>
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                      {project.metric && (
+                        <p className="mt-5 rounded-2xl bg-[#0972d3]/[0.07] px-4 py-3 text-sm font-semibold text-[#0b5cad]">
+                          {project.metric}
+                        </p>
+                      )}
+                      {project.stack.length > 0 && (
+                        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technology">
+                          {project.stack.map((t) => (
+                            <li key={t} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11.5px] text-slate-600">
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-6xl rounded-[2rem] bg-gradient-to-br from-[#16212e] to-[#0b5cad] px-7 py-14 text-center text-white md:px-14 md:py-20">
           <h2 className="text-3xl font-bold md:text-5xl">Bring us the constraint behind your next project.</h2>
           <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-200">
-            Share the cloud, delivery, Kubernetes, cost, security, or compliance problem slowing your team down. We will confirm fit and identify three practical priorities.
+            Share the AI workflow, software product, delivery, cloud, or compliance problem slowing your team down. We will confirm fit and identify three practical priorities.
           </p>
           <Link href="/contact" className="mt-8 inline-flex rounded-full bg-[#ff9900] px-7 py-4 font-semibold text-[#16212e] hover:bg-[#e88b00]">
-            Book a 30-minute AWS review
+            Book a 30-minute strategy call
           </Link>
         </div>
       </section>

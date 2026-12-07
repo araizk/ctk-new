@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="leaseTitle leaseDesc">
+  <title id="leaseTitle">AI lease renewals for property managers</title>
+  <desc id="leaseDesc">A five-step lease renewal workflow: flag the lease at the renewal window, gather lease details, get owner approval, make the tenant offer, and write approved pricing back to the property management system. AI prepares each step while staff make every decision.</desc>
+  <defs>
+    <linearGradient id="leaseBg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EAF4FC"/>
+    </linearGradient>
+    <linearGradient id="leaseBand" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#163C63"/>
+      <stop offset="1" stop-color="#245D91"/>
+    </linearGradient>
+    <filter id="leaseShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#17324D" flood-opacity=".11"/>
+    </filter>
+    <marker id="leaseArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 9 5 1 9Z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .lrt{font-family:Inter,ui-sans-serif,system-ui,sans-serif;fill:#102A43}
+      .lrh{font-size:34px;font-weight:760}
+      .lrsub{font-size:15px;fill:#52677C}
+      .lrcap{font-size:11px;font-weight:760;letter-spacing:1.15px}
+      .lrname{font-size:16px;font-weight:740}
+      .lrmeta{font-size:11.5px;fill:#61758A}
+      .lrcard{fill:#FFFFFF;stroke:#D3E1ED;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#leaseBg)"/>
+  <rect x="28" y="26" width="1144" height="578" rx="24" fill="none" stroke="#D7E4EF"/>
+  <g class="lrt">
+    <text class="lrh" x="58" y="70">AI lease renewals for property managers</text>
+    <text class="lrsub" x="58" y="98">AI finds expiring leases and drafts every message. Staff set the rates, send, and approve what reaches the system.</text>
+    <g transform="translate(936 44)">
+      <rect width="206" height="36" rx="18" fill="#F2EAFE"/>
+      <circle cx="19" cy="18" r="5" fill="#7C3AED"/>
+      <text x="33" y="22" font-size="11" font-weight="750" fill="#6427B7">STAFF APPROVE EVERY STEP</text>
+    </g>
+
+    <g transform="translate(50 125)">
+      <rect width="1100" height="70" rx="18" fill="url(#leaseBand)"/>
+      <circle cx="37" cy="35" r="18" fill="#8B5CF6"/>
+      <path d="M30 36h14M37 29v14M27 26l4 4M47 26l-4 4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <text x="68" y="31" font-size="13" font-weight="760" letter-spacing="1" fill="#BFDFFF">AI PREPARES EACH STEP</text>
+      <text x="68" y="51" font-size="13" fill="#FFFFFF">Flags leases at the renewal window  •  gathers lease, rent, tenant, and owner data  •  drafts owner and tenant emails  •  prepares the update</text>
+    </g>
+
+    <text class="lrcap" x="58" y="228" fill="#2563EB">RENEWAL WORKFLOW</text>
+    <g filter="url(#leaseShadow)">
+      <g transform="translate(58 248)">
+        <rect class="lrcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#E8F2FF"/>
+        <path d="M85 23v24M85 25h16l-4 6 4 6H85" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="lrname" x="92" y="75" text-anchor="middle">Flag</text>
+        <text class="lrmeta" x="92" y="98" text-anchor="middle">Lease enters the</text>
+        <text class="lrmeta" x="92" y="116" text-anchor="middle">renewal window</text>
+      </g>
+      <g transform="translate(283 248)">
+        <rect class="lrcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#E9F8F3"/>
+        <path d="M83 28h18M83 34h14M83 40h18M83 46h10" stroke="#0E9F6E" stroke-width="2.2" stroke-linecap="round"/>
+        <text class="lrname" x="92" y="75" text-anchor="middle">Gather</text>
+        <text class="lrmeta" x="92" y="98" text-anchor="middle">Rent, dates, tenant,</text>
+        <text class="lrmeta" x="92" y="116" text-anchor="middle">and owner details</text>
+      </g>
+      <g transform="translate(508 248)">
+        <rect class="lrcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#F2EAFE"/>
+        <circle cx="92" cy="30" r="6" fill="none" stroke="#7C3AED" stroke-width="2.2"/>
+        <path d="M81 47c2-6 6-9 11-9s9 3 11 9" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"/>
+        <text class="lrname" x="92" y="75" text-anchor="middle">Owner</text>
+        <text class="lrmeta" x="92" y="98" text-anchor="middle">Rates proposed and</text>
+        <text class="lrmeta" x="92" y="116" text-anchor="middle">approved by people</text>
+      </g>
+      <g transform="translate(733 248)">
+        <rect class="lrcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#FFF2DE"/>
+        <path d="M80 36l12-11 12 11M83 34v13h18V34M89 47v-7h6v7" fill="none" stroke="#E8790A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="lrname" x="92" y="75" text-anchor="middle">Tenant</text>
+        <text class="lrmeta" x="92" y="98" text-anchor="middle">Offer sent, answer</text>
+        <text class="lrmeta" x="92" y="116" text-anchor="middle">recorded by staff</text>
+      </g>
+      <g transform="translate(958 248)">
+        <rect class="lrcard" width="184" height="132" rx="17"/>
+        <circle cx="92" cy="35" r="20" fill="#EAF3FB"/>
+        <path d="M81 35l7 7 15-17M78 50h28" fill="none" stroke="#1778D0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="lrname" x="92" y="75" text-anchor="middle">Execute</text>
+        <text class="lrmeta" x="92" y="98" text-anchor="middle">Approved pricing</text>
+        <text class="lrmeta" x="92" y="116" text-anchor="middle">written back by API</text>
+      </g>
+    </g>
+    <path d="M242 314H275M467 314H500M692 314H725M917 314H950" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#leaseArrow)"/>
+
+    <g transform="translate(58 415)">
+      <rect width="516" height="148" rx="19" fill="#FFF7E8" stroke="#F1CD91"/>
+      <circle cx="31" cy="30" r="15" fill="#F59E0B"/>
+      <path d="M25 30h12M31 24v12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      <text class="lrcap" x="56" y="34" fill="#A15305">AI HANDLES</text>
+      <g transform="translate(22 55)">
+        <rect width="222" height="34" rx="10" fill="#FFFFFF"/><circle cx="17" cy="17" r="5" fill="#E8790A"/><text x="31" y="22" font-size="12" font-weight="690">Finding expiring leases</text>
+        <rect x="250" width="222" height="34" rx="10" fill="#FFFFFF"/><circle cx="267" cy="17" r="5" fill="#E8790A"/><text x="281" y="22" font-size="12" font-weight="690">Collecting lease details</text>
+        <rect y="46" width="222" height="34" rx="10" fill="#FFFFFF"/><circle cx="17" cy="63" r="5" fill="#E8790A"/><text x="31" y="68" font-size="12" font-weight="690">Drafting owner and tenant emails</text>
+        <rect x="250" y="46" width="222" height="34" rx="10" fill="#FFFFFF"/><circle cx="267" cy="63" r="5" fill="#E8790A"/><text x="281" y="68" font-size="12" font-weight="690">Preparing the system update</text>
+      </g>
+    </g>
+    <g transform="translate(598 415)">
+      <rect width="544" height="148" rx="19" fill="#ECF9F4" stroke="#B9E3D4"/>
+      <circle cx="31" cy="30" r="15" fill="#0E9F6E"/>
+      <path d="m24 30 5 5 9-11" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="lrcap" x="56" y="34" fill="#087A55">STAFF DECIDE</text>
+      <g transform="translate(22 55)">
+        <rect width="236" height="34" rx="10" fill="#FFFFFF"/><circle cx="17" cy="17" r="5" fill="#0E9F6E"/><text x="31" y="22" font-size="12" font-weight="690">Renewal rates and terms</text>
+        <rect x="264" width="236" height="34" rx="10" fill="#FFFFFF"/><circle cx="281" cy="17" r="5" fill="#0E9F6E"/><text x="295" y="22" font-size="12" font-weight="690">Sending each message</text>
+        <rect y="46" width="236" height="34" rx="10" fill="#FFFFFF"/><circle cx="17" cy="63" r="5" fill="#0E9F6E"/><text x="31" y="68" font-size="12" font-weight="690">Recording every decision</text>
+        <rect x="264" y="46" width="236" height="34" rx="10" fill="#FFFFFF"/><circle cx="281" cy="63" r="5" fill="#0E9F6E"/><text x="295" y="68" font-size="12" font-weight="690">Approving write-backs</text>
+      </g>
+    </g>
+  </g>
+</svg>
